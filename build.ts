@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import { marked } from 'marked';
+import { byline, caseChart, guess, habitCsv, habitTable, shareLinks, type Results } from './src/case-studies.ts';
 
 const SITE = 'https://zubair-hussain.github.io/clickcrowd/';
 const REPO = 'https://github.com/Zubair-hussain/clickcrowd';
@@ -24,13 +25,14 @@ const style = readFileSync('src/style.css', 'utf8');
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const token = process.env.GOOGLE_SITE_VERIFICATION;
 const verify = token ? `<meta name="google-site-verification" content="${escape(token)}">\n` : '';
-const links = { 'how-it-works': 'How it works', video: 'Video', dataset: 'Dataset', model: 'Model', faq: 'FAQ' };
+const links = { 'how-it-works': 'How it works', 'case-studies': 'Case studies', video: 'Video', dataset: 'Dataset', model: 'Model', faq: 'FAQ' };
 const nav = `<nav aria-label="Main">${Object.entries(links).map(([slug, name]) => `<a href="${SITE}${slug}/">${name}</a>`).join('')}<a href="${REPO}">Code</a></nav>`;
 const footer = `<footer><p><a href="https://huggingface.co/zubairH123/clickcrowd" target="_blank" rel="noopener">Model</a> · <a href="https://huggingface.co/datasets/zubairH123/clickcrowd-50m" target="_blank" rel="noopener">Dataset</a><span class="site"> · Made by <a href="https://zubairhussain.xyz" target="_blank" rel="noopener">Zubair Hussain</a> for <a href="https://sightaud.com" target="_blank" rel="noopener">Sightline website audits</a></span></p></footer>`;
 /** The picture shown when a page is shared. Sizes are stated so it appears on the first share. */
 const SHARE = {
   model: ['clickcrowd-share.jpg', 'ClickCrowd: which title gets the click? White mouse cursors growing like flowers on a violet hill'],
   dataset: ['clickcrowd-50m-share.jpg', 'ClickCrowd-50M: real headline tests and 50 million simulated searches. White mouse cursors growing like flowers on a red hill'],
+  'case-studies': ['case-studies-share.jpg', 'Same story, same picture: which headline won? Two real headlines, A and B, on white cards over a green hill of mouse cursors'],
 };
 const shareImage = (k: keyof typeof SHARE) => `<meta property="og:image" content="${SITE}${SHARE[k][0]}">
 <meta property="og:image:type" content="image/jpeg">
@@ -52,18 +54,32 @@ if (target === 'space') {
   const changed = (files: string[]) => { try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { encoding: 'utf8' }).trim(); } catch { return ''; } };
   const scores = JSON.parse(readFileSync('model/evaluation.json', 'utf8'));
   const share = (k: string) => (scores[k].pair_accuracy * 100).toFixed(1);
-  const pages: { slug: string; source: string; title: string; description: string; data?: object }[] = [];
+  const pages: { slug: string; source: string; title: string; description: string; published?: string; data?: object }[] = [];
   const person = { '@type': 'Person', name: 'Zubair Hussain', url: 'https://zubairhussain.xyz' };
   for (const f of readdirSync('pages')) {
     const text = readFileSync(`pages/${f}`, 'utf8');
-    const field = (k: string) => text.match(new RegExp(`^${k}: "?(.*?)"?$`, 'm'))![1];
-    pages.push({ slug: f.replace(/\.md$/, ''), source: `pages/${f}`, title: field('title'), description: field('description') });
+    const field = (k: string) => text.match(new RegExp(`^${k}: "?(.*?)"?$`, 'm'))?.[1] ?? '';
+    pages.push({ slug: f.replace(/\.md$/, ''), source: `pages/${f}`, title: field('title'), description: field('description'), published: field('published') || undefined });
   }
   Object.assign(pages.find((p) => p.slug === 'video')!, { data: {
     '@context': 'https://schema.org', '@type': 'VideoObject', name: 'How ClickCrowd compares two page titles', duration: 'PT51S', uploadDate: '2026-12-30T00:08:00+05:00', creator: person,
     description: 'How ClickCrowd compares page titles with a model trained on real headline A/B tests and 10,000 simulated searchers.',
     thumbnailUrl: [`${SITE}video/poster.jpg`], contentUrl: `${SITE}video/clickcrowd-explained.mp4`,
   } });
+  const results: Results = JSON.parse(readFileSync('src/case-studies.json', 'utf8'));
+  const study = pages.find((p) => p.slug === 'case-studies')!, studyUrl = `${SITE}case-studies/`;
+  const updated = [changed([study.source, 'src/case-studies.json']), study.published!].sort().at(-1)!;
+  study.data = {
+    '@context': 'https://schema.org', '@type': 'Article', headline: study.title, description: study.description, url: studyUrl, mainEntityOfPage: studyUrl, inLanguage: 'en', isAccessibleForFree: true,
+    image: { '@type': 'ImageObject', url: `${SITE}${SHARE['case-studies'][0]}`, width: 1200, height: 630 }, datePublished: study.published, dateModified: updated,
+    author: { ...person, sameAs: ['https://github.com/Zubair-hussain', 'https://www.kaggle.com/zubairhussain786', 'https://huggingface.co/zubairH123'] }, publisher: person,
+    about: ['Headline A/B testing', 'Click-through rate', 'Title tags', 'SEO'], isBasedOn: `${SITE}dataset/`,
+  };
+  /** Swaps {{case map}} and the like for charts, after Markdown has run. */
+  const charts = (html: string) => html.replace(/<p>\{\{(\w+) ?(\w*)\}\}<\/p>/g, (_, kind: string, name: string) => ({
+    case: () => caseChart(results.cases[name]), guess: () => guess(results.cases[name]), habits: () => habitTable(results.habits), byline: () => byline(study.published!, updated),
+    share: () => shareLinks(studyUrl, 'Same story, same picture. Can you guess which headline won?'),
+  })[kind]!());
   pages.push({
     slug: 'dataset', source: 'cards/dataset.md', title: 'ClickCrowd-50M: Title A/B Test and Search Click Dataset',
     description: '59,778 real headlines from 14,127 A/B tests with 220 million impressions, plus 50 million simulated searches. Free under CC BY 4.0, in Parquet files.',
@@ -84,7 +100,7 @@ if (target === 'space') {
   for (const p of pages) {
     const body = readFileSync(p.source, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '')
       .replace('__RIGHT__', share('clickcrowd_browser_int8')).replace('__WORDS__', share('tfidf_ridge')).replace('__LONGER__', share('longer_title_wins'));
-    const html = (await marked.parse(body)).replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http');
+    const html = charts(await marked.parse(body)).replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http');
     const url = `${SITE}${p.slug}/`;
     const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'ClickCrowd', item: SITE }, { '@type': 'ListItem', position: 2, name: p.title, item: url }] };
     mkdirSync(`${out}/${p.slug}`, { recursive: true });
@@ -104,7 +120,7 @@ if (target === 'space') {
 <meta property="og:title" content="${escape(p.title)}">
 <meta property="og:description" content="${escape(p.description)}">
 <meta property="og:url" content="${url}">
-${shareImage(p.slug === 'dataset' ? 'dataset' : 'model')}
+${p.published ? `<meta property="article:published_time" content="${p.published}">\n<meta property="article:modified_time" content="${updated}">\n<meta property="article:author" content="${person.url}">\n<meta name="author" content="${person.name}">\n` : ''}${shareImage(p.slug in SHARE ? p.slug as keyof typeof SHARE : 'model')}
 ${[crumbs, p.data].filter(Boolean).map((d) => `<script type="application/ld+json">${JSON.stringify(d)}</script>`).join('\n')}
 <style>${style}</style>
 </head>
@@ -118,6 +134,7 @@ ${footer}
 </html>
 `);
   }
+  writeFileSync(`${out}/case-studies/headline-habits.csv`, habitCsv(results.habits));
   for (const [from, to] of [['assets/clickcrowd-explained.mp4', 'clickcrowd-explained.mp4'], ['assets/video-poster.jpg', 'poster.jpg']]) if (existsSync(from)) cpSync(from, `${out}/video/${to}`); // the video itself is filmed from a built site
   const entries = [{ loc: SITE, sources: ['src/index.html', 'src/app.ts', 'src/crowd.ts'] }, ...pages.map((p) => ({ loc: `${SITE}${p.slug}/`, sources: [p.source] }))];
   writeFileSync(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map((e) => {
