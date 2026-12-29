@@ -26,6 +26,23 @@ On 2,674 headline tests it had never seen, for pairs with a clear winner:
 
 Those are news headlines from 2013 to 2015. Nobody has measured it on Google results yet. The [model page](cards/model.md) has the ranges, the limits and the training details, and [`model/evaluation.json`](model/evaluation.json) has every number.
 
+## ClickCrowd against large language models
+
+| 400 pairs, one per test | Picked the winner |
+|---|---:|
+| ClickCrowd, 52.8M parameters, trained for this | 77.8% |
+| GPT-6.3 Astra | 76.8% |
+| Gemini 4 Argon | 73.0% |
+| Gemini 3.8 Flash | 71.3% |
+| Claude Opus 5.5 | 66.8% |
+| GPT-6 Luna | 62.0% |
+| Gemini 3.5 Flash-Lite | 62.0% |
+| Always the longer headline | 57.5% |
+| Claude Haiku 5.5 | 56.8% |
+| Coin toss | 50.0% |
+
+Each score can be off by 4 to 5 points, so the top two are level. ClickCrowd learned from other tests on the same website, and the language models had no training for this, just one plain question at their default settings. [Run it on another model](https://www.kaggle.com/benchmarks/tasks/zubairhussain786/clickcrowd-pick-the-winning-headline).
+
 ## What the real tests show
 
 - Headlines with a question mark got about 10% fewer clicks than other headlines for the same story.
@@ -101,6 +118,7 @@ Among other things, the tests check that an average title gets exactly the publi
 | `src/titles.ts` | Trims and reorders a title to suggest others |
 | `src/app.ts`, `src/index.html`, `src/style.css` | The demo page |
 | `src/generate.ts` | Makes the 50 million simulated searches |
+| `benchmark/` | The 400 pairs and the test for language models |
 | `notebooks/` | The public Kaggle notebooks |
 | `assets/` | The thumbnails and the video, and the code that draws them |
 | `model/` | The model's settings, tokenizer and test scores. The weights are in the [release](https://github.com/Zubair-hussain/clickcrowd/releases) |
