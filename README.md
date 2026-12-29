@@ -1,5 +1,7 @@
 # ClickCrowd: test which page title gets more clicks
 
+![ClickCrowd: five robot searchers in a boat watch a giant cursor land on the title that wins](assets/model.gif)
+
 [![Tests](https://github.com/Zubair-hussain/clickcrowd/actions/workflows/ci.yml/badge.svg)](https://github.com/Zubair-hussain/clickcrowd/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fzubair-hussain.github.io%2Fclickcrowd%2Fcoverage%2Fbadge.json)](https://zubair-hussain.github.io/clickcrowd/coverage/)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
