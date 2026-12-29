@@ -1,0 +1,254 @@
+{
+ "cases": {
+  "map": {
+   "test": "test-00009",
+   "date": "2013-03-15",
+   "headlines": [
+    {
+     "title": "We Have Been Misled By An Erroneous Map Of The World For 500 Years",
+     "clicks": 156,
+     "views": 5300
+    },
+    {
+     "title": "Geography's Best Kept Secret: The World Map That You Know Is Completely False",
+     "clicks": 134,
+     "views": 5118
+    },
+    {
+     "title": "You Know That Map Of The World You First Saw As A Kid? That's Super Wrong.",
+     "clicks": 129,
+     "views": 5152
+    },
+    {
+     "title": "How Many Continents Can Fit Inside Of Africa? Hint: It's More.",
+     "clicks": 64,
+     "views": 5033
+    }
+   ]
+  },
+  "list": {
+   "test": "test-02216",
+   "date": "2014-12-04",
+   "headlines": [
+    {
+     "title": "One List That America Should Be Ashamed To Be On. And Iraq Is Barely Beating Us.",
+     "clicks": 110,
+     "views": 3071
+    },
+    {
+     "title": "One Top 10 List That America Should Avoid Trying To Be On. And Iraq Is Barely Beating Us.",
+     "clicks": 31,
+     "views": 3077
+    }
+   ]
+  },
+  "ranger": {
+   "test": "test-00028",
+   "date": "2013-02-28",
+   "headlines": [
+    {
+     "title": "This Showed Up In A Park Ranger's Mailbox And My Heart Melted",
+     "clicks": 92,
+     "views": 2920
+    },
+    {
+     "title": "The Weirdest Thing This Park Ranger Ever Got In The Mail",
+     "clicks": 55,
+     "views": 2969
+    },
+    {
+     "title": "The Cutest Environmentalist On The Planet",
+     "clicks": 36,
+     "views": 3001
+    },
+    {
+     "title": "Something Tells Me This Kid Is Going To Grow Up To Be An Environmentalist",
+     "clicks": 23,
+     "views": 2876
+    }
+   ]
+  },
+  "dance": {
+   "test": "test-01066",
+   "date": "2014-04-10",
+   "headlines": [
+    {
+     "title": "Watch 3 Men Dance In New York City To The Delight Of Passers By",
+     "clicks": 76,
+     "views": 4418
+    },
+    {
+     "title": "Watch These Men Dance And Speak About Their Inspirations",
+     "clicks": 31,
+     "views": 4436
+    },
+    {
+     "title": "3 Dance Legends Talk About What Makes Them Do What They Do",
+     "clicks": 18,
+     "views": 4358
+    },
+    {
+     "title": "A Little Slice Of What Makes New York City's Diversity So Beautiful",
+     "clicks": 18,
+     "views": 4402
+    }
+   ]
+  },
+  "conan": {
+   "test": "test-00539",
+   "date": "2013-09-17",
+   "headlines": [
+    {
+     "title": "Did These Words Really Come Out Of Conan's Mouth?",
+     "clicks": 518,
+     "views": 9344
+    },
+    {
+     "title": "Watch This. Amazing Things Will Happen. Also, Share This.",
+     "clicks": 358,
+     "views": 9680
+    },
+    {
+     "title": "If The World Takes Conan's Advice, Amazing Things Will Happen",
+     "clicks": 330,
+     "views": 9504
+    }
+   ]
+  },
+  "tips": {
+   "test": "test-00724",
+   "date": "2013-12-02",
+   "headlines": [
+    {
+     "title": "Folks Who Work In Tipped Jobs Would Like You To Spend A Minute Looking At Something",
+     "clicks": 111,
+     "views": 4130
+    },
+    {
+     "title": "The Lowdown On Low Wages: Tipped Workers In One Eye-Opening Graphic",
+     "clicks": 66,
+     "views": 3592
+    },
+    {
+     "title": "Here's A Pretty Easy Way To Inject A Ton Of Money And Jobs Into Our Economy",
+     "clicks": 59,
+     "views": 4041
+    },
+    {
+     "title": "One Of The Fastest Ways To Grow The Economy Is Right Here",
+     "clicks": 54,
+     "views": 4000
+    },
+    {
+     "title": "6 Million Reasons To Raise The Minimum Wage For Tipped Workers",
+     "clicks": 36,
+     "views": 3882
+    }
+   ]
+  }
+ },
+ "habits": [
+  {
+   "habit": "“She” or “her”",
+   "first": 11.1,
+   "second": 8.1,
+   "held": true
+  },
+  {
+   "habit": "“Video” or “watch”",
+   "first": 10.1,
+   "second": 4.7,
+   "held": true
+  },
+  {
+   "habit": "“He” or “his”",
+   "first": 9.8,
+   "second": 5.5,
+   "held": true
+  },
+  {
+   "habit": "A number",
+   "first": 6.2,
+   "second": 7.5,
+   "held": true
+  },
+  {
+   "habit": "“This”, “these” or “here”",
+   "first": 5.9,
+   "second": 6.9,
+   "held": true
+  },
+  {
+   "habit": "Starts with a number",
+   "first": 4.1,
+   "second": 6.3,
+   "held": true
+  },
+  {
+   "habit": "“Not”, “never” or “don’t”",
+   "first": 1.4,
+   "second": 1.9,
+   "held": false
+  },
+  {
+   "habit": "Two or more sentences",
+   "first": 1.2,
+   "second": 2.1,
+   "held": true
+  },
+  {
+   "habit": "“I”, “my”, “we” or “our”",
+   "first": 1.0,
+   "second": 0.6,
+   "held": false
+  },
+  {
+   "habit": "“You” or “your”",
+   "first": 0.0,
+   "second": 0.4,
+   "held": false
+  },
+  {
+   "habit": "“Why”",
+   "first": -2.7,
+   "second": -0.7,
+   "held": false
+  },
+  {
+   "habit": "Quotation marks",
+   "first": -2.9,
+   "second": -7.5,
+   "held": false
+  },
+  {
+   "habit": "“How”",
+   "first": -4.1,
+   "second": -4.2,
+   "held": true
+  },
+  {
+   "habit": "A word in ALL CAPS",
+   "first": -4.7,
+   "second": 0.2,
+   "held": false
+  },
+  {
+   "habit": "A colon",
+   "first": -7.3,
+   "second": -8.6,
+   "held": true
+  },
+  {
+   "habit": "An exclamation mark",
+   "first": -8.1,
+   "second": -12.1,
+   "held": true
+  },
+  {
+   "habit": "A question mark",
+   "first": -9.7,
+   "second": -9.0,
+   "held": true
+  }
+ ]
+}
