@@ -36,7 +36,7 @@ model-index:
 ---
 # ClickCrowd: which title gets more clicks?
 
-![ClickCrowd: five robot searchers in a boat watch a giant cursor land on the winning title](https://huggingface.co/zubairH123/clickcrowd/resolve/main/model.gif)
+![ClickCrowd, which title gets the click: white mouse cursors sway like flowers on a violet hill under a bright cloud](https://huggingface.co/zubairH123/clickcrowd/resolve/main/model.gif)
 
 ClickCrowd compares page titles and headlines and estimates which one more people would click. It has 52.8 million parameters and learned from 10,846 real, randomised headline A/B tests. A compressed copy (53 MB) runs in a web browser.
 
