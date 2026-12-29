@@ -8,6 +8,7 @@ const document = window.document;
 let scores = [0, 0.3];
 let fail = false;
 let drawn = 0;
+const said: string[] = [], bar: unknown[] = [];
 
 const $ = (id: string) => document.getElementById(id)!;
 const input = (id: string) => $(id) as unknown as HTMLInputElement;
@@ -29,7 +30,7 @@ before(async () => {
   })) Object.defineProperty(globalThis, k, { value: v, configurable: true, writable: true });
   mock.module('../src/score.ts', {
     namedExports: {
-      loadModel: async (p: (n: number) => void) => { p(0.5); if (fail) throw new Error('offline'); },
+      loadModel: async (p: (n: number) => void) => { p(0.25); said.push($('status').textContent!); p(0.5); said.push($('status').textContent!); bar.push(input('progress').value); if (fail) throw new Error('offline'); },
       scoreTitles: async (t: string[]) => t.map((_, i) => scores[i] ?? 0),
     },
   });
@@ -58,6 +59,14 @@ test('a clearly better title is named the winner', async () => {
 test('the quoted average is the published one', async () => {
   await submit();
   assert.match($('basis').textContent!, /average click rate at position 3 \(3\.89%\)/);
+});
+
+test('the download is announced once, with a bar for the moving part', async () => {
+  said.length = 0; bar.length = 0;
+  await submit();
+  assert.equal(new Set(said).size, 1);
+  assert.equal(Number(bar[0]), 0.5);
+  assert.equal($('progress').hasAttribute('hidden'), true);
 });
 
 test('a tiny difference is called a tie', async () => {
