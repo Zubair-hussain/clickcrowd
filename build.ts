@@ -82,8 +82,7 @@ if (target === 'space') {
 <meta property="og:title" content="${escape(p.title)}">
 <meta property="og:description" content="${escape(p.description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}og.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 ${[crumbs, p.data].filter(Boolean).map((d) => `<script type="application/ld+json">${JSON.stringify(d)}</script>`).join('\n')}
 <style>${style}</style>
 </head>
