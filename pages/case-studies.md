@@ -15,6 +15,8 @@ Both headlines led to the same story about maps. One got 2.3 times the clicks of
 
 {{guess map}}
 
+Want five more? [Take the quiz on Kaggle](https://www.kaggle.com/code/zubairhussain786/which-headline-won-6-real-a-b-tests-to-guess). ClickCrowd got 5 out of 6.
+
 ## What the tests say, in short
 
 - **Say it instead of asking it.** Headlines with a question mark got about 10% fewer clicks than other headlines for the same story.
