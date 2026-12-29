@@ -46,7 +46,7 @@ if (target === 'space') {
     pages.push({ slug: f.replace(/\.md$/, ''), source: `pages/${f}`, title: field('title'), description: field('description') });
   }
   Object.assign(pages.find((p) => p.slug === 'video')!, { data: {
-    '@context': 'https://schema.org', '@type': 'VideoObject', name: 'How ClickCrowd compares two page titles', duration: 'PT51S', uploadDate: '2026-12-30T00:00:00Z', creator: person,
+    '@context': 'https://schema.org', '@type': 'VideoObject', name: 'How ClickCrowd compares two page titles', duration: 'PT51S', uploadDate: '2026-12-30T00:08:00+05:00', creator: person,
     description: 'How ClickCrowd compares page titles with a model trained on real headline A/B tests and 10,000 simulated searchers.',
     thumbnailUrl: [`${SITE}video/poster.jpg`], contentUrl: `${SITE}video/clickcrowd-explained.mp4`,
   } });
