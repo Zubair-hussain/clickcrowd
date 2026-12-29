@@ -196,13 +196,3 @@ ${splash(FROM[0] + 6, 482, (t - LAUNCH + .08) / 1.0, 74, 3)}${trail}
 ${fly ? `<g transform="translate(${f(c.x)} ${f(c.y)}) rotate(${f(c.angle)})">${pointer(1.12)}</g>` : ''}
 ${splash(TO[0] + 6, 494, (t - LAND - .05) / 1.1, 104, 21)}`;
 }
-
-export interface Cover { name: string; size: number; kind: string; text: string; boat: string }
-export const COVERS: Record<string, Cover> = {
-  model: { name: 'ClickCrowd', size: 66, kind: 'Title click model', text: 'Predicts which page title<br>more people would click', boat: '10,000 SEARCHERS' },
-  dataset: { name: 'ClickCrowd-50M', size: 49, kind: 'Click dataset', text: '50 million simulated searches<br>59,778 real tested headlines', boat: '50M SEARCHES' },
-};
-export const words = (logo: string, c: Cover) => `<div class="logo">${logo}</div><h1 style="font-size:${c.size}px">${c.name}</h1><h2>${c.kind}</h2><p>${c.text}</p>`;
-
-/** One searcher on its own, for the video. */
-export const bot = (i: number, t: number, cheer = 0) => `<g transform="translate(${-BOT[i].x} 70)">${robot(BOT[i], i, t, { x: 760 + BOT[i].x, y: 300 }, cheer)}</g>`;
