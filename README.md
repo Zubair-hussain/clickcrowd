@@ -69,6 +69,7 @@ Among other things, the tests check that an average title gets exactly the publi
 | `src/app.ts`, `src/index.html`, `src/style.css` | The demo page |
 | `src/generate.ts` | Makes the 50 million simulated searches |
 | `training/` | Python: builds the real dataset, trains, tests and exports the model |
+| [`data/examples/`](data/examples) | 912 real title tests you can read, and what won |
 | `data/title_tests/` | The real A/B tests, split into train, validation and test |
 | `pages/`, `cards/`, `build.ts` | The website, and the pages shown on Hugging Face |
 | `docs/indexing.md` | How to get the site into Google |
