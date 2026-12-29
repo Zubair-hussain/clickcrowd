@@ -60,6 +60,7 @@ Guess, then see the answer in [six headline A/B test case studies](https://zubai
 | [Can you beat 76.5%?](https://www.kaggle.com/code/zubairhussain786/can-you-beat-76-5-pick-the-winning-headline) | A fair score, baselines and a model to beat |
 | [50 million searches with Polars](https://www.kaggle.com/code/zubairhussain786/50-million-searches-in-seconds-with-polars) | Fast queries on the simulated part |
 | [How to write titles people click](https://www.kaggle.com/code/zubairhussain786/how-to-write-titles-people-click-14k-real-tests) | Five lessons and a checklist |
+| [Which headline won?](https://www.kaggle.com/code/zubairhussain786/which-headline-won-6-real-a-b-tests-to-guess) | A quiz with six real tests |
 
 Copies of the notebooks are in [`notebooks/`](notebooks).
 
