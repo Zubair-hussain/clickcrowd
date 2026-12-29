@@ -1,0 +1,124 @@
+---
+license: cc-by-4.0
+language:
+- en
+pretty_name: "ClickCrowd-50M: Title A/B Tests and Simulated Search Clicks"
+size_categories:
+- 10M<n<100M
+task_categories:
+- text-classification
+- tabular-classification
+tags:
+- seo
+- ctr-prediction
+- click-through-rate
+- page-titles
+- headlines
+- ab-testing
+- search
+- click-model
+- synthetic
+configs:
+- config_name: title_tests
+  default: true
+  data_files:
+  - split: train
+    path: title_tests/train.parquet
+  - split: validation
+    path: title_tests/validation.parquet
+  - split: test
+    path: title_tests/test.parquet
+- config_name: simulated_searches
+  data_files:
+  - split: train
+    path: simulated_searches/*.parquet
+- config_name: result_pages
+  data_files:
+  - split: train
+    path: result_pages.parquet
+---
+# ClickCrowd-50M: title A/B tests and simulated search clicks
+
+Two datasets for click-through rate (CTR) prediction on titles:
+
+1. **Real:** 59,778 titles from 14,127 randomised A/B tests, with 220 million impressions and 2.95 million clicks.
+2. **Simulated:** 50 million searches by 10,000 made-up searchers on 5,000 made-up results pages.
+
+> The 50 million searches are simulated. They are not Google data, not Search Console data and not records of real people. Use the real part to learn or measure what people click.
+
+Created by [Zubair Hussain](https://zubairhussain.xyz) for [Sightline](https://sightaud.com). Try the [live demo](https://huggingface.co/spaces/zubairH123/clickcrowd) or use the [trained model](https://huggingface.co/zubairH123/clickcrowd).
+
+```python
+from datasets import load_dataset
+
+tests = load_dataset("zubairH123/clickcrowd-50m", "title_tests")
+searches = load_dataset("zubairH123/clickcrowd-50m", "simulated_searches", streaming=True)
+```
+
+## `title_tests`: real clicks
+
+Every row is one headline. Rows with the same `test_id` ran in the same experiment with the same image, and visitors were assigned at random, so differences in clicks come from the headline and chance.
+
+| Split | Titles | Tests | Impressions | Clicks |
+|---|---:|---:|---:|---:|
+| train | 45,810 | 10,846 | 168,615,905 | 2,264,943 |
+| validation | 2,564 | 607 | 9,532,350 | 128,140 |
+| test | 11,404 | 2,674 | 41,804,266 | 560,803 |
+
+| Column | Meaning |
+|---|---|
+| `test_id` | The A/B test |
+| `title` | Headline text, HTML removed |
+| `impressions`, `clicks` | Visitors shown this headline, and how many clicked |
+| `ctr` | clicks / impressions |
+| `test_ctr` | Click rate of the whole test |
+| `relative_ctr` | Smoothed `ctr` / `test_ctr`. Above 1 beat its rivals |
+| `date` | When the test was created |
+
+The test split is the archive's own holdout file. No headline or experiment appears in two splits: 3,515 training tests were dropped to make sure of that. Tests with fewer than 10 clicks, and headlines with fewer than 100 impressions, were left out.
+
+**Source:** the [Upworthy Research Archive](https://upworthy.natematias.com/) (Matias, Munger, Le Quere and Ebersole, *Scientific Data*, 2021), CC BY 4.0. The headlines are from 2013 to 2015 and are mostly emotional news stories. Expect some sensitive topics.
+
+## `simulated_searches`: 50 million rows
+
+| Column | Meaning |
+|---|---|
+| `page_id` | Results page, 0 to 4,999. Joins to `result_pages` |
+| `searcher_id` | Simulated person, 0 to 9,999. The same people visit every page |
+| `searcher_type` | One of the five types below |
+| `results_seen` | How many results they looked at |
+| `clicked_position` | Position clicked, or 0 for no click |
+
+| Searcher type | Share | Usually looks at | Swayed by wording |
+|---|---:|---|---|
+| Quick skimmer | 35% | Top 3 | Somewhat |
+| Careful reader | 25% | Top 7 | Most |
+| Answer seeker | 20% | Top 3, rarely clicks | Normally |
+| Deep researcher | 10% | All 10 | Normally |
+| Brand loyalist | 10% | Top 5 | Barely |
+
+`result_pages` holds the ten titles on each page. They are real training-split headlines, with `appeal` (the log of the title's real click rate against its rivals, pulled towards zero for small tests), whether an AI answer was showing, and the simulated clicks.
+
+**What the simulation is built on**
+
+- Click rates by position, with and without an AI Overview, follow the [Advanced Web Ranking CTR study](https://www.advancedwebranking.com/seo/organic-ctr) (Google US desktop, July 2026).
+- 43% of pages show an AI answer, the share in the same study.
+- Title effects come from the real tests above.
+- The searcher types and their shares are our own assumptions.
+
+A model trained on the simulated part learns these rules back. It does not learn anything new about real searchers.
+
+## Citation
+
+Please credit the Upworthy Research Archive:
+
+```bibtex
+@article{matias2021upworthy,
+  title   = {The Upworthy Research Archive, a time series of 32,487 experiments in U.S. media},
+  author  = {Matias, J. Nathan and Munger, Kevin and Le Quere, Marianne Aubin and Ebersole, Charles},
+  journal = {Scientific Data},
+  volume  = {8},
+  pages   = {195},
+  year    = {2021}
+}
+```
