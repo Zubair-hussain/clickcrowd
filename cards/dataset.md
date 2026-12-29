@@ -49,7 +49,7 @@ Two datasets for click-through rate (CTR) prediction on titles:
 
 > The 50 million searches are simulated. They are not Google data, not Search Console data and not records of real people. Use the real part to learn or measure what people click.
 
-Created by [Zubair Hussain](https://zubairhussain.xyz) for [Sightline](https://sightaud.com). Try the [live demo](https://huggingface.co/spaces/zubairH123/clickcrowd) or use the [trained model](https://huggingface.co/zubairH123/clickcrowd).
+Created by [Zubair Hussain](https://zubairhussain.xyz) for [Sightline](https://sightaud.com). Try the [live demo](https://huggingface.co/spaces/zubairH123/clickcrowd), watch the [51-second video](https://zubair-hussain.github.io/clickcrowd/video/), or use the [trained model](https://huggingface.co/zubairH123/clickcrowd).
 
 ```python
 from datasets import load_dataset
