@@ -1,0 +1,48 @@
+{
+ "args": {
+  "data": "data",
+  "out": "run_2e-05",
+  "epochs": 4,
+  "base": "distilbert-base-uncased",
+  "layers": 4,
+  "lr": 2e-05,
+  "titles": 64,
+  "seed": 7,
+  "smoke": false
+ },
+ "best_val_loss": 0.032814980329324804,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 0.03368942517650742,
+   "val_loss": 0.033288457131545456,
+   "val_pair_accuracy": 0.7614285714285715,
+   "val_pairs": 1400,
+   "seconds": 46
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.027337001597450658,
+   "val_loss": 0.032814980329324804,
+   "val_pair_accuracy": 0.7685714285714286,
+   "val_pairs": 1400,
+   "seconds": 89
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.02234361694021254,
+   "val_loss": 0.03326811303295905,
+   "val_pair_accuracy": 0.7728571428571429,
+   "val_pairs": 1400,
+   "seconds": 133
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.019576173170682287,
+   "val_loss": 0.03404927477684049,
+   "val_pair_accuracy": 0.7721428571428571,
+   "val_pairs": 1400,
+   "seconds": 176
+  }
+ ]
+}
