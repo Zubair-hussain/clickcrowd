@@ -1,0 +1,16 @@
+name: A real result to compare
+description: You changed a title and have the clicks from Search Console
+labels: [real result]
+body:
+  - type: input
+    id: old
+    attributes: { label: Old title }
+    validations: { required: true }
+  - type: input
+    id: new
+    attributes: { label: New title }
+    validations: { required: true }
+  - type: textarea
+    id: numbers
+    attributes: { label: Clicks and impressions before and after, description: "Use the same number of days, and give the average position for each" }
+    validations: { required: true }
