@@ -1,33 +1,49 @@
-/** Draws a thumbnail as GIF and PNG. Needs ffmpeg.  node assets/render.ts model|dataset */
+/** Draws a cover as PNG and JPEG, or as a moving GIF with --gif. Needs ffmpeg.  node assets/render.ts model|dataset [--gif] */
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from '@playwright/test';
-import { COVERS, H, SECONDS, W, background, moving, words } from './scene.ts';
+import { build } from 'esbuild';
 
-const FPS = 15, STILL_AT = 2.95;
+const FPS = 12, W = 1200, H = 630, SECONDS = 4;
+const COVERS: Record<string, { name: string; share: string; line: string; ink: string }> = {
+  model: { name: 'ClickCrowd', share: 'clickcrowd-share.jpg', line: 'Which title gets the click?', ink: '#4a4796' },
+  dataset: { name: 'ClickCrowd-50M', share: 'clickcrowd-50m-share.jpg', line: 'Real headline tests. 50 million simulated searches.', ink: '#b23a32' },
+};
+const gif = process.argv.includes('--gif'), scale = gif ? 1 : 2;
 const which = process.argv[2] ?? 'model', cover = COVERS[which];
 if (!cover) throw new Error('Choose model or dataset');
-const font = readFileSync('public/lexend.woff2').toString('base64'), logo = readFileSync('public/favicon.svg', 'utf8');
+const code = (await build({ entryPoints: ['assets/meadow.ts'], bundle: true, write: false, format: 'iife', globalName: 'M' })).outputFiles[0].text;
+const font = readFileSync('public/lexend.woff2').toString('base64');
 const html = `<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Lexend;src:url(data:font/woff2;base64,${font});font-weight:100 900}
-*{box-sizing:border-box;margin:0}body{width:${W}px;height:${H}px;overflow:hidden;font-family:Lexend;color:#fff;background:#6d2c4d}
-svg.scene{position:absolute;inset:0;width:${W}px;height:${H}px}.copy{position:absolute;left:48px;top:44px;text-shadow:0 2px 10px rgba(40,12,40,.55)}
-.logo svg{width:60px;height:60px;display:block}
-h1{line-height:1.1;letter-spacing:-.02em;margin:26px 0 8px;font-weight:700}h2{font-size:29px;font-weight:600;color:#ffd98c}p{font-size:21px;line-height:1.45;color:#ffe6d6;margin-top:18px}</style>
-<svg class="scene" viewBox="0 0 ${W} ${H}">${background()}</svg><svg class="scene" id="m" viewBox="0 0 ${W} ${H}"></svg><div class="copy">${words(logo, cover)}</div>`;
+*{box-sizing:border-box;margin:0}body{width:${W}px;height:${H}px;overflow:hidden;font-family:Lexend}canvas{position:absolute;inset:0;width:${W}px;height:${H}px}
+.words{position:absolute;left:0;right:0;top:206px;text-align:center;color:${cover.ink}}
+h1{display:inline-block;position:relative;font-size:${which === 'model' ? 128 : 112}px;line-height:1;font-weight:600;letter-spacing:-.045em}h1 span{position:absolute;left:calc(100% + 10px);top:-14px;line-height:0}
+p{font-size:27px;font-weight:500;margin-top:20px;letter-spacing:-.01em}</style><div id="scene"></div><div class="words"><h1>${cover.name}<span id="mark"></span></h1><p>${cover.line}</p></div>`;
 
-const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: W, height: H } });
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: scale });
 await page.setContent(html);
-await page.evaluate(() => document.fonts.ready);
-const at = (t: number) => page.evaluate((s) => { document.getElementById('m')!.innerHTML = s; }, moving(t, cover.boat));
-
-await at(STILL_AT);
-await page.screenshot({ path: `assets/${which}.png` });
+await page.addScriptTag({ content: code });
+await page.evaluate(`(async () => { await document.fonts.ready; window.scene = M.meadow(M.LOOKS['${which}'], ${scale});
+  document.getElementById('scene').append(scene.frame); document.getElementById('mark').innerHTML = M.mark(34, '${cover.ink}'); scene.draw(0.5); })()`);
 const dir = mkdtempSync(join(tmpdir(), 'clickcrowd-frames-'));
-for (let i = 0; i < FPS * SECONDS; i++) { await at(i / FPS); await page.screenshot({ path: join(dir, `${String(i).padStart(3, '0')}.png`) }); }
+if (!gif) {
+  const big = join(dir, 'big.png'), fit = `scale=${W}:${H}:flags=lanczos`;
+  await page.screenshot({ path: big });
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', big, '-vf', fit, `assets/${which}.png`]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', big, '-vf', fit, '-q:v', '3', '-update', '1', `public/${cover.share}`]);
+} else {
+  // The words never move, so they are drawn once and laid over every frame of the hill.
+  await page.evaluate("document.getElementById('scene').style.display = 'none'");
+  await page.screenshot({ path: join(dir, 'words.png'), omitBackground: true });
+  for (let i = 0; i < FPS * SECONDS; i++) {
+    const frame = await page.evaluate(`scene.draw(${i / (FPS * SECONDS)}), scene.frame.toDataURL('image/jpeg', 0.95)`) as string;
+    writeFileSync(join(dir, `f${String(i).padStart(3, '0')}.jpg`), Buffer.from(frame.split(',')[1], 'base64'));
+  }
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', join(dir, 'f%03d.jpg'), '-i', join(dir, 'words.png'), '-filter_complex',
+    '[0][1]overlay=format=auto,scale=840:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle', '-loop', '0', `assets/${which}.gif`]);
+}
 await browser.close();
-execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', join(dir, '%03d.png'), '-filter_complex',
-  'scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=200:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle', '-loop', '0', `assets/${which}.gif`]);
 rmSync(dir, { recursive: true, force: true });
