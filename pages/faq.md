@@ -8,6 +8,10 @@ description: Is it connected to Google? Are the 10,000 people real? Are my title
 
 No. Search Console shows what happened to your pages on Google. ClickCrowd estimates what might happen if you changed a title. It isn't connected to Google and has no Google data in it.
 
+## How accurate is it?
+
+On 2,674 headline tests it had never seen, it picked the better headline 76.5% of the time when there was a clear winner. Those were news headlines from one website. Nobody has measured it on Google results yet, so treat it as a second opinion.
+
 ## Are the 10,000 people real?
 
 No. They are simulated by a small program in your browser. Nobody visits your website, so nothing changes in your analytics.
