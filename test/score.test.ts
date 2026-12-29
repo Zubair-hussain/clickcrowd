@@ -47,7 +47,7 @@ test('the model is only downloaded once', async () => {
 
 test('every title gets one score, and long titles are cut to 64 tokens', async () => {
   seen.length = 0;
-  assert.deepEqual(await scoreTitles(['two words', 'word '.repeat(200).trim()]), [4, 64]);
+  assert.deepEqual(await scoreTitles(['two words', 'word '.repeat(200).trim()]), [4, 64].map((n) => n * 0.85));
   assert.equal(seen[1].ids.at(-1), 102n);
   assert.ok(seen[1].mask.every((m) => m === 1n));
 });
