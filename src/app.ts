@@ -9,7 +9,7 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const current = $<HTMLInputElement>('current');
 const tries = [...document.querySelectorAll<HTMLInputElement>('.try')];
 const position = $<HTMLSelectElement>('position'), ai = $<HTMLInputElement>('ai');
-const run = $<HTMLButtonElement>('run'), status = $('status'), results = $('results');
+const run = $<HTMLButtonElement>('run'), progress = $<HTMLProgressElement>('progress'), status = $('status'), results = $('results');
 const num = (n: number) => n.toLocaleString('en-US');
 const pct = (n: number) => `${(n * 100).toFixed(n < 0.1 ? 2 : 1)}%`;
 
@@ -136,7 +136,8 @@ $('form').addEventListener('submit', async (e) => {
   run.disabled = true;
   try {
     status.textContent = 'Getting the model (about 53 MB, only the first time)…';
-    await loadModel((p) => { status.textContent = `Getting the model: ${Math.round(p * 100)}% of about 53 MB, only the first time.`; });
+    await loadModel((p) => { progress.hidden = p >= 1; progress.value = p; });
+    progress.hidden = true;
     status.textContent = 'Asking 10,000 simulated searchers…';
     const scores = await scoreTitles(titles);
     const page: Page = ai.checked ? 'aiOverview' : 'all';
@@ -144,7 +145,7 @@ $('form').addEventListener('submit', async (e) => {
     status.textContent = '';
   } catch {
     status.textContent = 'The model could not be loaded. Check your connection and try again.';
-  } finally { run.disabled = false; }
+  } finally { run.disabled = false; progress.hidden = true; }
 });
 
 let resize = 0, lastWidth = innerWidth;
