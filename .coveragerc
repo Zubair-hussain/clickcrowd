@@ -1,0 +1,5 @@
+[run]
+source = training
+omit =
+    training/train.py
+    training/evaluate.py
