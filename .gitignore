@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-space/
+coverage/
+.coverage*
+!.coveragerc
+htmlcov/
+__pycache__/
+.pytest_cache/
+test-results/
