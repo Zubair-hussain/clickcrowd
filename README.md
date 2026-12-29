@@ -1,6 +1,6 @@
 # ClickCrowd: test which page title gets more clicks
 
-![ClickCrowd: five robot searchers in a boat watch a giant cursor land on the title that wins](assets/model.gif)
+![ClickCrowd, which title gets the click: white mouse cursors sway like flowers on a violet hill under a bright cloud](assets/model.gif)
 
 [![Tests](https://github.com/Zubair-hussain/clickcrowd/actions/workflows/ci.yml/badge.svg)](https://github.com/Zubair-hussain/clickcrowd/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fzubair-hussain.github.io%2Fclickcrowd%2Fcoverage%2Fbadge.json)](https://zubair-hussain.github.io/clickcrowd/coverage/)
@@ -25,6 +25,22 @@ On 2,674 headline tests it had never seen, for pairs with a clear winner:
 | Coin toss | 50.0% |
 
 Those are news headlines from 2013 to 2015. Nobody has measured it on Google results yet. The [model page](cards/model.md) has the ranges, the limits and the training details, and [`model/evaluation.json`](model/evaluation.json) has every number.
+
+## What the real tests show
+
+- Headlines with a question mark got about 10% fewer clicks than other headlines for the same story.
+- Headlines with a number got about 6% more.
+- The winner of a test looked 33% better than average, but gave only 20% more with new visitors.
+
+| Notebook | What is in it |
+|---|---|
+| [Do question headlines get more clicks?](https://www.kaggle.com/code/zubairhussain786/do-question-headlines-get-more-clicks-17-habits) | 17 headline habits, tested twice |
+| [Why A/B test winners shrink](https://www.kaggle.com/code/zubairhussain786/why-a-b-test-winners-shrink-10-846-real-tests) | How much of a win is luck |
+| [Can you beat 76.5%?](https://www.kaggle.com/code/zubairhussain786/can-you-beat-76-5-pick-the-winning-headline) | A fair score, baselines and a model to beat |
+| [50 million searches with Polars](https://www.kaggle.com/code/zubairhussain786/50-million-searches-in-seconds-with-polars) | Fast queries on the simulated part |
+| [How to write titles people click](https://www.kaggle.com/code/zubairhussain786/how-to-write-titles-people-click-14k-real-tests) | Five lessons and a checklist |
+
+Copies of the notebooks are in [`notebooks/`](notebooks).
 
 ## Watch it in 51 seconds
 
@@ -85,6 +101,7 @@ Among other things, the tests check that an average title gets exactly the publi
 | `src/titles.ts` | Trims and reorders a title to suggest others |
 | `src/app.ts`, `src/index.html`, `src/style.css` | The demo page |
 | `src/generate.ts` | Makes the 50 million simulated searches |
+| `notebooks/` | The public Kaggle notebooks |
 | `assets/` | The thumbnails and the video, and the code that draws them |
 | `model/` | The model's settings, tokenizer and test scores. The weights are in the [release](https://github.com/Zubair-hussain/clickcrowd/releases) |
 | `training/` | Python: builds the real dataset, trains, tests and exports the model |
