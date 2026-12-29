@@ -101,3 +101,13 @@ def test_notebook_contains_every_script(tmp_path):
     for name in ("build_dataset.py", "train.py", "evaluate.py"):
         assert (ROOT / "training" / name).read_text(encoding="utf8") in text
     assert "--smoke" not in "".join(c["source"] for c in nb["cells"] if not c["source"].startswith("%%writefile"))
+
+
+def test_example_pages_match_the_data(tmp_path, splits):
+    run("make_examples.py", DATA / "train.parquet", tmp_path / "new")
+    published = ROOT / "data" / "examples"
+    new = {f.relative_to(tmp_path / "new"): f.read_text(encoding="utf8") for f in (tmp_path / "new").rglob("*.md")}
+    old = {f.relative_to(published): f.read_text(encoding="utf8") for f in published.rglob("*.md")}
+    assert new == old and len(old) == 913
+    index = old[Path("README.md")]
+    assert all(f"({p.as_posix()})" in index for p in old if p.name != "README.md")
