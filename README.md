@@ -34,6 +34,16 @@ npm run serve      # http://localhost:8811
 
 To try your own copy of the model, put `tokenizer.json`, `tokenizer_config.json` and `onnx/model_quantized.onnx` in `dist/model/` and open `http://localhost:8811/?local-model`.
 
+## Link to a comparison
+
+Fill in the titles from the address:
+
+```
+https://zubair-hussain.github.io/clickcrowd/?title=Old+title&compare=New+title&position=2
+```
+
+`compare` can appear up to three times. Add `embed=1` to hide the site menu inside an iframe.
+
 ## Tests and coverage
 
 ```bash
