@@ -111,3 +111,10 @@ def test_example_pages_match_the_data(tmp_path, splits):
     assert new == old and len(old) == 913
     index = old[Path("README.md")]
     assert all(f"({p.as_posix()})" in index for p in old if p.name != "README.md")
+
+
+def test_case_studies_page_uses_the_published_numbers():
+    page = ROOT / "src" / "case-studies.json"
+    before = page.read_text(encoding="utf8")
+    run("case_studies.py")
+    assert page.read_text(encoding="utf8") == before, "run python training/case_studies.py and commit src/case-studies.json"
