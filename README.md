@@ -9,7 +9,7 @@
 
 ClickCrowd is a free title tag tester for SEO. You type two or more page titles. A 52-million-parameter model trained on real headline A/B tests estimates which one gets the higher click-through rate (CTR), then 10,000 simulated searchers of five types show you the clicks.
 
-**[Try the demo](https://zubair-hussain.github.io/clickcrowd/)** · [How it works](https://zubair-hussain.github.io/clickcrowd/how-it-works/) · [Hugging Face Space](https://huggingface.co/spaces/zubairH123/clickcrowd) · [Model](https://huggingface.co/zubairH123/clickcrowd) · [Dataset](https://huggingface.co/datasets/zubairH123/clickcrowd-50m) · [Dataset on Kaggle](https://www.kaggle.com/datasets/zubairhussain786/clickcrowd-50m) · [Training notebook](https://www.kaggle.com/code/zubairhussain786/clickcrowd-title-click-model-training)
+**[Try the demo](https://zubair-hussain.github.io/clickcrowd/)** · [How it works](https://zubair-hussain.github.io/clickcrowd/how-it-works/) · [Hugging Face Space](https://huggingface.co/spaces/zubairH123/clickcrowd) · [Model](https://huggingface.co/zubairH123/clickcrowd) · [Dataset](https://huggingface.co/datasets/zubairH123/clickcrowd-50m) · [Dataset on Kaggle](https://www.kaggle.com/datasets/zubairhussain786/clickcrowd-50m) · [Model on Kaggle](https://www.kaggle.com/models/zubairhussain786/clickcrowd) · [Training notebook](https://www.kaggle.com/code/zubairhussain786/clickcrowd-title-click-model-training)
 
 > Every number it shows is an estimate. ClickCrowd isn't connected to Google or Search Console, has no Google data in it, and sends no traffic to any website.
 
