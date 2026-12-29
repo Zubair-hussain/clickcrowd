@@ -13,8 +13,8 @@ test('the real model compares two titles', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('nothing sticks out sideways', async ({ page }) => {
-  await page.goto('/');
+for (const path of ['/', '/case-studies/']) test(`nothing sticks out sideways on ${path}`, async ({ page }) => {
+  await page.goto(path);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
