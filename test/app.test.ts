@@ -84,6 +84,18 @@ test('suggestions fill the boxes, or explain why there are none', () => {
   assert.match($('status').textContent!, /write your own version/);
 });
 
+test('the crowd is only redrawn when the width changes', async () => {
+  const wait = () => new Promise((r) => setTimeout(r, 200));
+  drawn = 0;
+  window.dispatchEvent(new window.Event('resize'));
+  await wait();
+  assert.equal(drawn, 0, 'a phone hiding its address bar keeps the width');
+  Object.assign(globalThis, { innerWidth: 500 });
+  window.dispatchEvent(new window.Event('resize'));
+  await wait();
+  assert.ok(drawn >= 10_000);
+});
+
 test('an empty title and a failed download are explained', async () => {
   input('current').value = ' ';
   await submit();
