@@ -1,0 +1,24 @@
+{
+ "train": {
+  "titles": 45810,
+  "tests": 10846,
+  "unique_titles": 40002,
+  "impressions": 168615905,
+  "clicks": 2264943
+ },
+ "validation": {
+  "titles": 2564,
+  "tests": 607,
+  "unique_titles": 2512,
+  "impressions": 9532350,
+  "clicks": 128140
+ },
+ "test": {
+  "titles": 11404,
+  "tests": 2674,
+  "unique_titles": 10986,
+  "impressions": 41804266,
+  "clicks": 560803
+ },
+ "dropped_for_leakage": 3515
+}
