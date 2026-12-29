@@ -18,4 +18,5 @@ On 2,674 headline tests it had never seen, the model picked the better headline 
 - [Model on Hugging Face](https://huggingface.co/zubairH123/clickcrowd), Apache 2.0
 - [Dataset on Hugging Face](https://huggingface.co/datasets/zubairH123/clickcrowd-50m), CC BY 4.0
 - [Dataset on Kaggle](https://www.kaggle.com/datasets/zubairhussain786/clickcrowd-50m), CC BY 4.0
+- [Model on Kaggle](https://www.kaggle.com/models/zubairhussain786/clickcrowd), Apache 2.0
 - [Code on GitHub](https://github.com/Zubair-hussain/clickcrowd), MIT
