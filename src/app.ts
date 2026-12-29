@@ -147,8 +147,13 @@ $('form').addEventListener('submit', async (e) => {
   } finally { run.disabled = false; }
 });
 
-let resize = 0;
-addEventListener('resize', () => { clearTimeout(resize); resize = window.setTimeout(() => draw(shown?.outcome), 120); });
+let resize = 0, lastWidth = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === lastWidth) return; // phones fire this when the address bar hides
+  lastWidth = innerWidth;
+  clearTimeout(resize);
+  resize = window.setTimeout(() => draw(shown?.outcome), 120);
+});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw(shown?.outcome));
 draw();
 canvases.forEach((c, i) => { c.stat.textContent = `${num(c.people.length)} of ${num(CROWD)} searchers`; c.canvas.setAttribute('aria-label', `${BOTS[i].name}: ${num(c.people.length)} simulated searchers.`); });
