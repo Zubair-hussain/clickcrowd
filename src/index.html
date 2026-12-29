@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClickCrowd: Test Page Titles on 10,000 Simulated Searchers</title>
+<meta name="description" content="Compare page titles before you publish. A model trained on real headline A/B tests scores them, then 10,000 simulated searchers click. Free, runs in your browser.">
+<link rel="canonical" href="__SITE__">
+__VERIFY__<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sightline">
+<meta property="og:title" content="Which title would 10,000 people click?">
+<meta property="og:description" content="Type two titles. 10,000 simulated searchers of five types show you which one gets more clicks.">
+<meta property="og:url" content="__SITE__">
+<meta property="og:image" content="__SITE__og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClickCrowd: blocks of dots for five types of simulated searchers, with the ones who clicked in dark blue">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ClickCrowd","url":"__SITE__","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires WebAssembly","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compares page titles with a model trained on real headline A/B tests and 10,000 simulated searchers. Estimates only; not connected to Google.","creator":{"@type":"Organization","name":"Sightline","url":"https://sightaud.com"}}</script>
+<style>
+__STYLE__</style>
+</head>
+<body>
+<header><a href="__SITE__"><img src="favicon.svg" alt=""><span>ClickCrowd</span></a>__NAV__</header>
+<main>
+<h1>Which title would 10,000 people click?</h1>
+<p class="lead">Type your page title and another way to write it. A model trained on real headline tests compares them, then 10,000 simulated searchers react.</p>
+
+<form class="card" id="form" autocomplete="off">
+  <div class="field"><label for="current">Your current title</label><input type="text" id="current" maxlength="200" value="Best Running Shoes for Flat Feet | ShoeShop"><output></output></div>
+  <div class="between"><span class="label">Titles to compare</span><button type="button" class="link" id="suggest">Suggest from my title</button></div>
+  <div class="field"><input type="text" class="try" maxlength="200" aria-label="Title to compare 1" value="The Running Shoes That Finally Stopped My Flat Feet Hurting"><output></output></div>
+  <div class="field"><input type="text" class="try" maxlength="200" aria-label="Title to compare 2"><output></output></div>
+  <div class="field"><input type="text" class="try" maxlength="200" aria-label="Title to compare 3"><output></output></div>
+  <div class="row">
+    <div><label for="position">Position on Google</label><select id="position"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+    <label class="check"><input type="checkbox" id="ai"> An AI answer is showing</label>
+    <button class="go" id="run">Ask the crowd</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</form>
+
+<section class="card" id="results" hidden>
+  <h2>Simulated result</h2>
+  <p id="verdict"></p>
+  <dl class="tiles"><div><dt>Clicks</dt><dd id="clicks"></dd></div><div><dt>Impressions</dt><dd id="impressions"></dd></div><div><dt>CTR</dt><dd id="ctr"></dd></div><div><dt>Position</dt><dd id="pos"></dd></div></dl>
+  <ul id="list"></ul>
+  <p class="small" id="basis"></p>
+</section>
+
+<section class="card">
+  <h2>The five types of searchers</h2>
+  <p class="small" id="crowd-for">Each dot is one simulated person.</p>
+  <p class="key"><span style="--c:var(--dot-idle)">Did not look</span><span style="--c:var(--dot-look)">Looked</span><span style="--c:var(--dot-click)">Clicked</span></p>
+  <ul id="bots"></ul>
+</section>
+
+<section class="card">
+  <h2>What this can and can't tell you</h2>
+  <p class="small">This is an estimate, not Google Search Console. It isn't connected to Google, sends no traffic to any website, and your titles stay in your browser. The model learned from __TESTS__ real headline tests that Upworthy ran on news stories from 2013 to 2015, so it knows what makes people curious but not what your searchers need. __ACCURACY__ Click rates by position come from <a href="https://www.advancedwebranking.com/seo/organic-ctr" target="_blank" rel="noopener">Advanced Web Ranking</a> (US desktop, July 2026). The mix of searcher types is our assumption. Keep the title true to the page: Google may rewrite one that isn't.</p>
+</section>
+</main>
+__FOOTER__
+<script type="module" src="app.js"></script>
+</body>
+</html>
