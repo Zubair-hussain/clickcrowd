@@ -2,6 +2,7 @@
 license: cc-by-4.0
 language:
 - en
+thumbnail: https://huggingface.co/datasets/zubairH123/clickcrowd-50m/resolve/main/dataset.png
 pretty_name: "ClickCrowd-50M: Title A/B Tests and Simulated Search Clicks"
 size_categories:
 - 10M<n<100M
@@ -38,6 +39,8 @@ configs:
     path: result_pages.parquet
 ---
 # ClickCrowd-50M: title A/B tests and simulated search clicks
+
+![ClickCrowd-50M: robot searchers in a boat marked 50M searches cheer as a giant cursor lands on the winning title](https://huggingface.co/datasets/zubairH123/clickcrowd-50m/resolve/main/dataset.gif)
 
 Two datasets for click-through rate (CTR) prediction on titles:
 
