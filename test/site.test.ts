@@ -32,6 +32,18 @@ test('every page has a usable title, description, canonical and one h1', () => {
   assert.equal(titles.size, pages.length, 'titles are unique');
 });
 
+test('every page names a share image that exists and has the stated size', () => {
+  for (const p of pages) {
+    const d = load(readFileSync(p, 'utf8')), meta = (k: string) => d.querySelector(`meta[property="${k}"],meta[name="${k}"]`)?.getAttribute('content');
+    const image = meta('og:image')!, file = readFileSync(local(image));
+    assert.equal(meta('twitter:image'), image); assert.equal(meta('twitter:card'), 'summary_large_image');
+    assert.ok(meta('og:image:alt')!.length > 20 && meta('og:title') && meta('og:description') && meta('og:url'));
+    assert.ok(file.length < 600_000, `${image} is too heavy for chat apps`);
+    let i = 2; while (![0xc0, 0xc2].includes(file[i + 1])) i += 2 + file.readUInt16BE(i + 2); // the JPEG part that holds the size
+    assert.deepEqual([file.readUInt16BE(i + 7), file.readUInt16BE(i + 5)], [Number(meta('og:image:width')), Number(meta('og:image:height'))]);
+  }
+});
+
 test('internal links and files exist', () => {
   for (const p of pages) for (const el of load(readFileSync(p, 'utf8')).querySelectorAll('[href],[src]')) {
     const url = new URL(el.getAttribute('href') ?? el.getAttribute('src')!, SITE).href;
