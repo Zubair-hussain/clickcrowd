@@ -72,6 +72,25 @@ searches = load_dataset("zubairH123/clickcrowd-50m", "simulated_searches", strea
 | [50 million searches with Polars](https://www.kaggle.com/code/zubairhussain786/50-million-searches-in-seconds-with-polars) | Fast queries on the simulated part |
 | [How to write titles people click](https://www.kaggle.com/code/zubairhussain786/how-to-write-titles-people-click-14k-real-tests) | Five lessons and a checklist |
 
+## ClickCrowd against large language models
+
+| 400 pairs, one per test | Picked the winner |
+|---|---:|
+| ClickCrowd, 52.8M parameters, trained for this | 77.8% |
+| GPT-6.3 Astra | 76.8% |
+| Gemini 4 Argon | 73.0% |
+| Gemini 3.8 Flash | 71.3% |
+| Claude Opus 5.5 | 66.8% |
+| GPT-6 Luna | 62.0% |
+| Gemini 3.5 Flash-Lite | 62.0% |
+| Always the longer headline | 57.5% |
+| Claude Haiku 5.5 | 56.8% |
+| Coin toss | 50.0% |
+
+Each score can be off by 4 to 5 points, so the top two are level. ClickCrowd learned from other tests on the same website, and the language models had no training for this, just one plain question at their default settings. [Run it on another model](https://www.kaggle.com/benchmarks/tasks/zubairhussain786/clickcrowd-pick-the-winning-headline).
+
+`headline_pairs_benchmark.csv` holds the 400 pairs.
+
 ## `title_tests`: real clicks
 
 Every row is one headline. Rows with the same `test_id` ran in the same experiment with the same image, and visitors were assigned at random, so differences in clicks come from the headline and chance.
