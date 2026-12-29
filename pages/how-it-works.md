@@ -12,6 +12,8 @@ The model read 45,810 headlines from 10,846 A/B tests. In each test Upworthy sho
 
 The model gives each title a score. A score means nothing alone. The difference between two scores is an estimate of how many more clicks one would get.
 
+On 2,674 tests it had never seen, it picked the better headline 76.5% of the time when there was a clear winner. Simple word counting got 65.9%. When it predicts a gap under 10%, it is right only a little more often than a coin toss, so the demo calls that a tie. The [model page](https://zubair-hussain.github.io/clickcrowd/model/) has all the numbers.
+
 ## 2. Position sets the starting point
 
 Your current title starts at the average click rate for its position, from the [Advanced Web Ranking study](https://www.advancedwebranking.com/seo/organic-ctr) of Google results on US desktop computers in July 2026.
