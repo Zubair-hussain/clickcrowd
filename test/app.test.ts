@@ -55,6 +55,11 @@ test('a clearly better title is named the winner', async () => {
   assert.match(document.querySelector('.stat')!.textContent!, /clicked/);
 });
 
+test('the quoted average is the published one', async () => {
+  await submit();
+  assert.match($('basis').textContent!, /average click rate at position 3 \(3\.89%\)/);
+});
+
 test('a tiny difference is called a tie', async () => {
   scores = [0, 0.01];
   await submit();
