@@ -24,7 +24,7 @@ const style = readFileSync('src/style.css', 'utf8');
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const token = process.env.GOOGLE_SITE_VERIFICATION;
 const verify = token ? `<meta name="google-site-verification" content="${escape(token)}">\n` : '';
-const links = { 'how-it-works': 'How it works', dataset: 'Dataset', model: 'Model', faq: 'FAQ' };
+const links = { 'how-it-works': 'How it works', video: 'Video', dataset: 'Dataset', model: 'Model', faq: 'FAQ' };
 const nav = `<nav aria-label="Main">${Object.entries(links).map(([slug, name]) => `<a href="${SITE}${slug}/">${name}</a>`).join('')}<a href="${REPO}">Code</a></nav>`;
 const footer = `<footer><p><a href="https://huggingface.co/zubairH123/clickcrowd" target="_blank" rel="noopener">Model</a> · <a href="https://huggingface.co/datasets/zubairH123/clickcrowd-50m" target="_blank" rel="noopener">Dataset</a><span class="site"> · Made by <a href="https://zubairhussain.xyz" target="_blank" rel="noopener">Zubair Hussain</a> for <a href="https://sightaud.com" target="_blank" rel="noopener">Sightline website audits</a></span></p></footer>`;
 const fill = (html: string) => html.replace('__STYLE__', () => style).replaceAll('__SITE__', SITE).replace('__NAV__', nav).replace('__FOOTER__', footer)
@@ -36,6 +36,8 @@ if (target === 'space') {
 } else {
   /** The date of the last commit that changed a file: a true date, not the date of this build. */
   const changed = (files: string[]) => { try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { encoding: 'utf8' }).trim(); } catch { return ''; } };
+  const scores = JSON.parse(readFileSync('model/evaluation.json', 'utf8'));
+  const share = (k: string) => (scores[k].pair_accuracy * 100).toFixed(1);
   const pages: { slug: string; source: string; title: string; description: string; data?: object }[] = [];
   const person = { '@type': 'Person', name: 'Zubair Hussain', url: 'https://zubairhussain.xyz' };
   for (const f of readdirSync('pages')) {
@@ -43,6 +45,11 @@ if (target === 'space') {
     const field = (k: string) => text.match(new RegExp(`^${k}: "?(.*?)"?$`, 'm'))![1];
     pages.push({ slug: f.replace(/\.md$/, ''), source: `pages/${f}`, title: field('title'), description: field('description') });
   }
+  Object.assign(pages.find((p) => p.slug === 'video')!, { data: {
+    '@context': 'https://schema.org', '@type': 'VideoObject', name: 'How ClickCrowd compares two page titles', duration: 'PT51S', uploadDate: '2026-12-30T00:00:00Z', creator: person,
+    description: 'How ClickCrowd compares page titles with a model trained on real headline A/B tests and 10,000 simulated searchers.',
+    thumbnailUrl: [`${SITE}video/poster.jpg`], contentUrl: `${SITE}video/clickcrowd-explained.mp4`,
+  } });
   pages.push({
     slug: 'dataset', source: 'cards/dataset.md', title: 'ClickCrowd-50M: Title A/B Test and Search Click Dataset',
     description: '59,778 real headlines from 14,127 A/B tests with 220 million impressions, plus 50 million simulated searches. Free under CC BY 4.0, in Parquet files.',
@@ -61,7 +68,8 @@ if (target === 'space') {
     description: 'An open text model that compares page titles and headlines by expected clicks. Trained on real A/B tests, tested on 2,674 it had never seen. Runs in a browser.',
   });
   for (const p of pages) {
-    const body = readFileSync(p.source, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
+    const body = readFileSync(p.source, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '')
+      .replace('__RIGHT__', share('clickcrowd_browser_int8')).replace('__WORDS__', share('tfidf_ridge')).replace('__LONGER__', share('longer_title_wins'));
     const html = (await marked.parse(body)).replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http');
     const url = `${SITE}${p.slug}/`;
     const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'ClickCrowd', item: SITE }, { '@type': 'ListItem', position: 2, name: p.title, item: url }] };
@@ -96,6 +104,7 @@ ${footer}
 </html>
 `);
   }
+  for (const [from, to] of [['assets/clickcrowd-explained.mp4', 'clickcrowd-explained.mp4'], ['assets/video-poster.jpg', 'poster.jpg']]) if (existsSync(from)) cpSync(from, `${out}/video/${to}`); // the video itself is filmed from a built site
   const entries = [{ loc: SITE, sources: ['src/index.html', 'src/app.ts', 'src/crowd.ts'] }, ...pages.map((p) => ({ loc: `${SITE}${p.slug}/`, sources: [p.source] }))];
   writeFileSync(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map((e) => {
     const day = changed(e.sources);
