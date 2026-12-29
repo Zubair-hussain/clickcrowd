@@ -128,6 +128,8 @@ function show(rows: { title: string; result: Result }[], page: Page): void {
   const gain = best.result.clicks / Math.max(1, base.clicks) - 1;
   $('verdict').textContent = rows.length === 1
     ? `At position ${base.position}, an average result gets about ${num(base.clicks)} clicks from 10,000 searches. Add another title to see if it does better.`
+    : best === rows[0] && 1 - Math.max(...rows.slice(1).map((r) => r.result.clicks)) / Math.max(1, base.clicks) >= TIE
+    ? 'Keep your current title: in this estimate it gets more clicks than the others.'
     : best === rows[0] || gain < TIE
       ? 'No clear winner: your current title does as well as the others. Differences under 5% are too small to trust.'
       : `The model prefers "${best.title}": about ${(gain * 100).toFixed(0)}% more simulated clicks than your current title.`;
