@@ -16,7 +16,15 @@ const pct = (n: number) => `${(n * 100).toFixed(n < 0.1 ? 2 : 1)}%`;
 const crowd: Crowd = makeCrowd();
 const members = BOTS.map((_, t) => Array.from(crowd.type.keys()).filter((i) => crowd.type[i] === t));
 
-if (new URLSearchParams(location.search).has('embed') || window.self !== window.top) document.body.classList.add('embed');
+// ?title=…&compare=…&position=2 opens the page with everything filled in.
+const query = new URLSearchParams(location.search);
+if (query.get('title')) {
+  current.value = clean(query.get('title')!).slice(0, 200);
+  tries.forEach((t, i) => { t.value = clean(query.getAll('compare')[i] ?? '').slice(0, 200); });
+}
+if (/^([1-9]|10)$/.test(query.get('position') ?? '')) position.value = query.get('position')!;
+
+if (query.has('embed') || window.self !== window.top) document.body.classList.add('embed');
 
 // ---- bot types: one block of dots each, one dot per simulated person ----
 const canvases = BOTS.map((bot, t) => {
