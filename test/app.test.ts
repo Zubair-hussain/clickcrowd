@@ -86,6 +86,12 @@ test('a tiny difference is called a tie', async () => {
   assert.doesNotMatch($('list').textContent!, /%/, 'a tie shows no percentage to compare');
 });
 
+test('a current title that is far ahead is named the winner', async () => {
+  scores = [0.6, 0];
+  await submit();
+  assert.match($('verdict').textContent!, /Keep your current title/);
+});
+
 test('each title can be opened to see its own crowd', async () => {
   scores = [0, 0.3];
   await submit();
