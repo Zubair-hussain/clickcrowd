@@ -40,7 +40,7 @@ configs:
 ---
 # ClickCrowd-50M: title A/B tests and simulated search clicks
 
-![ClickCrowd-50M: robot searchers in a boat marked 50M searches cheer as a giant cursor lands on the winning title](https://huggingface.co/datasets/zubairH123/clickcrowd-50m/resolve/main/dataset.gif)
+![ClickCrowd-50M, real headline tests and 50 million simulated searches: white mouse cursors sway like flowers on a red hill](https://huggingface.co/datasets/zubairH123/clickcrowd-50m/resolve/main/dataset.gif)
 
 Two datasets for click-through rate (CTR) prediction on titles:
 
@@ -57,6 +57,20 @@ from datasets import load_dataset
 tests = load_dataset("zubairH123/clickcrowd-50m", "title_tests")
 searches = load_dataset("zubairH123/clickcrowd-50m", "simulated_searches", streaming=True)
 ```
+
+## What the real tests show
+
+- Headlines with a question mark got about 10% fewer clicks than other headlines for the same story.
+- Headlines with a number got about 6% more.
+- The winner of a test looked 33% better than average, but gave only 20% more with new visitors.
+
+| Notebook | What is in it |
+|---|---|
+| [Do question headlines get more clicks?](https://www.kaggle.com/code/zubairhussain786/do-question-headlines-get-more-clicks-17-habits) | 17 headline habits, tested twice |
+| [Why A/B test winners shrink](https://www.kaggle.com/code/zubairhussain786/why-a-b-test-winners-shrink-10-846-real-tests) | How much of a win is luck |
+| [Can you beat 76.5%?](https://www.kaggle.com/code/zubairhussain786/can-you-beat-76-5-pick-the-winning-headline) | A fair score, baselines and a model to beat |
+| [50 million searches with Polars](https://www.kaggle.com/code/zubairhussain786/50-million-searches-in-seconds-with-polars) | Fast queries on the simulated part |
+| [How to write titles people click](https://www.kaggle.com/code/zubairhussain786/how-to-write-titles-people-click-14k-real-tests) | Five lessons and a checklist |
 
 ## `title_tests`: real clicks
 
