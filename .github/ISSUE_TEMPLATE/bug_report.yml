@@ -1,0 +1,15 @@
+name: Something is wrong
+description: The demo, the model or the dataset doesn't do what it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, and what did you expect? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: How can we see it too?, description: "The titles, position and settings you used, or a few lines of code" }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Browser and device, or Python version }
