@@ -4,7 +4,7 @@
 
 - New thumbnails: a hill of mouse cursors, drawn by code.
 - Every page now has a share image.
-- Five public notebooks on the dataset, and a file of 400 headline pairs for testing language models.
+- Five public notebooks on the dataset, and a benchmark of 400 headline pairs for language models.
 
 ## 1.0.0 (30 December 2026)
 
