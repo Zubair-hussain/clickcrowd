@@ -9,6 +9,8 @@ const MODEL = `https://huggingface.co/zubairH123/clickcrowd/resolve/${VERSION}/`
 const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('local-model');
 const BASE = LOCAL ? './model/' : MODEL;
 const MAX_TOKENS = 64;
+/** The model exaggerates a little: on tests it had never seen, a predicted +10% was +8.5% in reality (model/evaluation.json). */
+const CALIBRATION = 0.85;
 
 ort.env.wasm.wasmPaths = new URL('./ort/', location.href).href;
 ort.env.wasm.numThreads = 1;
@@ -64,7 +66,7 @@ export async function scoreTitles(titles: string[]): Promise<number[]> {
     if (ids.length > MAX_TOKENS) ids = [...ids.slice(0, MAX_TOKENS - 1), ids[ids.length - 1]];
     const tensor = (values: number[]) => new ort.Tensor('int64', BigInt64Array.from(values, BigInt), [1, ids.length]);
     const { logits } = await session.run({ input_ids: tensor(ids), attention_mask: tensor(ids.map(() => 1)) });
-    out.push(Number(logits.data[0]));
+    out.push(Number(logits.data[0]) * CALIBRATION);
   }
   return out;
 }
