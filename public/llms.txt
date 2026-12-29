@@ -1,0 +1,21 @@
+# ClickCrowd
+
+> A free tool that compares page titles. A 52.8-million-parameter model trained on 10,846 real headline A/B tests scores them, then 10,000 simulated searchers of five types react. It runs in the browser. Results are estimates, not Google or Search Console data. Made by Zubair Hussain (https://zubairhussain.xyz).
+
+On 2,674 headline tests it had never seen, the model picked the better headline 76.5% of the time when there was a clear winner. Simple word counting got 65.9% and always picking the longer headline got 55.1%. The tests are news headlines from Upworthy, 2013 to 2015. It has not been tested on Google results.
+
+## Pages
+
+- [Demo](https://zubair-hussain.github.io/clickcrowd/): compare up to four titles
+- [How it works](https://zubair-hussain.github.io/clickcrowd/how-it-works/): the model, click rates by position and the five searcher types
+- [Video](https://zubair-hussain.github.io/clickcrowd/video/): 51 seconds, with the full text
+- [Model](https://zubair-hussain.github.io/clickcrowd/model/): test scores, limits and example code
+- [Dataset](https://zubair-hussain.github.io/clickcrowd/dataset/): 59,778 real headlines from 14,127 A/B tests, and 50 million simulated searches
+- [FAQ](https://zubair-hussain.github.io/clickcrowd/faq/)
+
+## Downloads
+
+- [Model on Hugging Face](https://huggingface.co/zubairH123/clickcrowd), Apache 2.0
+- [Dataset on Hugging Face](https://huggingface.co/datasets/zubairH123/clickcrowd-50m), CC BY 4.0
+- [Dataset on Kaggle](https://www.kaggle.com/datasets/zubairhussain786/clickcrowd-50m), CC BY 4.0
+- [Code on GitHub](https://github.com/Zubair-hussain/clickcrowd), MIT
