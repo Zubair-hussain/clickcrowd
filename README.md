@@ -1,0 +1,77 @@
+# ClickCrowd: test which page title gets more clicks
+
+[![Tests](https://github.com/Zubair-hussain/clickcrowd/actions/workflows/ci.yml/badge.svg)](https://github.com/Zubair-hussain/clickcrowd/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fzubair-hussain.github.io%2Fclickcrowd%2Fcoverage%2Fbadge.json)](https://zubair-hussain.github.io/clickcrowd/coverage/)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-blue)](OWNERSHIP.md)
+
+ClickCrowd is a free title tag tester for SEO. You type two or more page titles. A 52-million-parameter model trained on real headline A/B tests estimates which one gets the higher click-through rate (CTR), then 10,000 simulated searchers of five types show you the clicks.
+
+**[Try the demo](https://zubair-hussain.github.io/clickcrowd/)** · [How it works](https://zubair-hussain.github.io/clickcrowd/how-it-works/) · [Hugging Face Space](https://huggingface.co/spaces/zubairH123/clickcrowd) · [Model](https://huggingface.co/zubairH123/clickcrowd) · [Dataset](https://huggingface.co/datasets/zubairH123/clickcrowd-50m) · [Dataset on Kaggle](https://www.kaggle.com/datasets/zubairhussain786/clickcrowd-50m) · [Training notebook](https://www.kaggle.com/code/zubairhussain786/clickcrowd-title-click-model-training)
+
+> Every number it shows is an estimate. ClickCrowd isn't connected to Google or Search Console, has no Google data in it, and sends no traffic to any website.
+
+## What you get
+
+| | |
+|---|---|
+| **Demo** | A static page that runs the model in the browser. Titles never leave the device |
+| **Model** | DistilBERT cut to 4 layers, about 52 million parameters, 53 MB in the browser |
+| **Real data** | 59,778 headlines, 14,127 randomised A/B tests, 220 million impressions, 2.95 million clicks |
+| **Simulated data** | 50 million searches by 10,000 made-up people on 5,000 made-up results pages |
+
+The real title tests are in [`data/title_tests`](data/title_tests). The simulated searches (82 MB) and the model are on Hugging Face and in this repository's releases.
+
+## Run the demo
+
+Needs Node 22.18 or newer.
+
+```bash
+npm install
+npm run build
+npm run serve      # http://localhost:8811
+```
+
+To try your own copy of the model, put `tokenizer.json`, `tokenizer_config.json` and `onnx/model_quantized.onnx` in `dist/model/` and open `http://localhost:8811/?local-model`.
+
+## Tests and coverage
+
+```bash
+npm run check                      # types
+npm run coverage                   # TypeScript tests and coverage
+npx playwright install chromium && npm run e2e
+pip install -r training/requirements-test.txt && python -m pytest test/python
+```
+
+The latest [coverage report](https://zubair-hussain.github.io/clickcrowd/coverage/) covers the simulator, page, model loader and data generator. The data scripts are covered by the Python tests. The training and evaluation scripts need a GPU, so they run on Kaggle and aren't counted.
+
+Among other things, the tests check that an average title gets exactly the published click rate at every position, that no headline appears in two dataset splits, and that every page has a proper title, description and canonical address.
+
+## What is where
+
+| Path | What it does |
+|---|---|
+| `src/crowd.ts` | The five searcher types and the click simulation |
+| `src/score.ts` | Runs the model in the browser |
+| `src/titles.ts` | Trims and reorders a title to suggest others |
+| `src/app.ts`, `src/index.html`, `src/style.css` | The demo page |
+| `src/generate.ts` | Makes the 50 million simulated searches |
+| `training/` | Python: builds the real dataset, trains, tests and exports the model |
+| `data/title_tests/` | The real A/B tests, split into train, validation and test |
+| `pages/`, `cards/`, `build.ts` | The website, and the pages shown on Hugging Face |
+| `docs/indexing.md` | How to get the site into Google |
+
+## Train it again
+
+Run the [Kaggle notebook](https://www.kaggle.com/code/zubairhussain786/clickcrowd-title-click-model-training) with a free T4 GPU, or rebuild it with `python training/make_notebook.py OUT_DIR`.
+
+## Credits
+
+- Clicks: [Upworthy Research Archive](https://upworthy.natematias.com/), CC BY 4.0
+- Click rates by position: [Advanced Web Ranking](https://www.advancedwebranking.com/seo/organic-ctr), US desktop, July 2026
+- Base model: [DistilBERT](https://huggingface.co/distilbert/distilbert-base-uncased), Apache 2.0
+- Font: Lexend, SIL Open Font License
+
+## Owner
+
+Made and owned by [Zubair Hussain](https://zubairhussain.xyz), who also makes [Sightline](https://sightaud.com), a website audit for SEO, speed and links. [OWNERSHIP.md](OWNERSHIP.md) says who owns each part and how to credit it. To cite ClickCrowd, use the **Cite this repository** button.
