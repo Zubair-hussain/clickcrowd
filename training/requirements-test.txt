@@ -1,0 +1,5 @@
+coverage==7.*
+numpy==2.*
+pandas==2.*
+pyarrow
+pytest==8.*
