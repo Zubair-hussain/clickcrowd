@@ -4,7 +4,7 @@ description: A 51-second video on how ClickCrowd compares page titles, what it l
 ---
 # How ClickCrowd compares two titles
 
-<video controls preload="none" playsinline width="1920" height="1080" poster="video/poster.jpg" src="video/clickcrowd-explained.mp4" aria-label="A 51-second explanation of ClickCrowd. The full text is below."></video>
+<video controls preload="none" playsinline width="1920" height="1080" poster="https://zubair-hussain.github.io/clickcrowd/video/poster.jpg" src="https://zubair-hussain.github.io/clickcrowd/video/clickcrowd-explained.mp4" aria-label="A 51-second explanation of ClickCrowd. The full text is below."></video>
 
 51 seconds, with music and no speech. Everything it says is written below.
 
