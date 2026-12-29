@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- New thumbnails: a hill of mouse cursors, drawn by code.
+- Every page now has a share image.
+- Five public notebooks on the dataset, and a file of 400 headline pairs for testing language models.
+
 ## 1.0.0 (30 December 2026)
 
 First release: the model, the ClickCrowd-50M dataset, and the browser demo with five types of simulated searchers.
