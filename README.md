@@ -13,12 +13,29 @@ ClickCrowd is a free title tag tester for SEO. You type two or more page titles.
 
 > Every number it shows is an estimate. ClickCrowd isn't connected to Google or Search Console, has no Google data in it, and sends no traffic to any website.
 
+## How accurate is it?
+
+On 2,674 headline tests it had never seen, for pairs with a clear winner:
+
+| Method | Picks the better headline |
+|---|---:|
+| **ClickCrowd** | **76.5%** |
+| Simple word counting (TF-IDF and ridge) | 65.9% |
+| Always the longer headline | 55.1% |
+| Coin toss | 50.0% |
+
+Those are news headlines from 2013 to 2015. Nobody has measured it on Google results yet. The [model page](cards/model.md) has the ranges, the limits and the training details, and [`model/evaluation.json`](model/evaluation.json) has every number.
+
+## Watch it in 51 seconds
+
+[![The explanation video: two titles, same page, which one gets the click?](assets/video-poster.jpg)](https://zubair-hussain.github.io/clickcrowd/video/)
+
 ## What you get
 
 | | |
 |---|---|
 | **Demo** | A static page that runs the model in the browser. Titles never leave the device |
-| **Model** | DistilBERT cut to 4 layers, about 52 million parameters, 53 MB in the browser |
+| **Model** | DistilBERT cut to 4 layers, 52.8 million parameters, 53 MB in the browser |
 | **Real data** | 59,778 headlines, 14,127 randomised A/B tests, 220 million impressions, 2.95 million clicks |
 | **Simulated data** | 50 million searches by 10,000 made-up people on 5,000 made-up results pages |
 
@@ -68,6 +85,8 @@ Among other things, the tests check that an average title gets exactly the publi
 | `src/titles.ts` | Trims and reorders a title to suggest others |
 | `src/app.ts`, `src/index.html`, `src/style.css` | The demo page |
 | `src/generate.ts` | Makes the 50 million simulated searches |
+| `assets/` | The thumbnails and the video, and the code that draws them |
+| `model/` | The model's settings, tokenizer and test scores. The weights are in the [release](https://github.com/Zubair-hussain/clickcrowd/releases) |
 | `training/` | Python: builds the real dataset, trains, tests and exports the model |
 | [`data/examples/`](data/examples) | 912 real title tests you can read, and what won |
 | `data/title_tests/` | The real A/B tests, split into train, validation and test |
