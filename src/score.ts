@@ -2,7 +2,9 @@
 import * as ort from 'onnxruntime-web/wasm';
 import { Tokenizer } from '@huggingface/tokenizers';
 
-const MODEL = 'https://huggingface.co/zubairH123/clickcrowd/resolve/main/';
+/** A tag, not `main`: a new model gets a new address, so nobody is left with an old copy in the cache. */
+const VERSION = 'v1.0.0';
+const MODEL = `https://huggingface.co/zubairH123/clickcrowd/resolve/${VERSION}/`;
 /** Developers can test their own copy: put it in dist/model/ and open http://localhost:PORT/?local-model */
 const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('local-model');
 const BASE = LOCAL ? './model/' : MODEL;
@@ -31,7 +33,10 @@ async function download(url: string, onProgress: (share: number) => void): Promi
   const all = new Uint8Array(got);
   let at = 0;
   for (const c of chunks) { all.set(c, at); at += c.length; }
-  await cache?.put(url, new Response(all)).catch(() => undefined);
+  if (cache) {
+    for (const old of await cache.keys()) if (old.url !== url) await cache.delete(old);
+    await cache.put(url, new Response(all)).catch(() => undefined);
+  }
   return all;
 }
 
