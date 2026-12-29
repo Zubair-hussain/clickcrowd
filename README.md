@@ -9,7 +9,7 @@
 
 ClickCrowd is a free title tag tester for SEO. You type two or more page titles. A 52-million-parameter model trained on real headline A/B tests estimates which one gets the higher click-through rate (CTR), then 10,000 simulated searchers of five types show you the clicks.
 
-**[Try the demo](https://zubair-hussain.github.io/clickcrowd/)** · [How it works](https://zubair-hussain.github.io/clickcrowd/how-it-works/) · [Hugging Face Space](https://huggingface.co/spaces/zubairH123/clickcrowd) · [Model](https://huggingface.co/zubairH123/clickcrowd) · [Dataset](https://huggingface.co/datasets/zubairH123/clickcrowd-50m) · [Dataset on Kaggle](https://www.kaggle.com/datasets/zubairhussain786/clickcrowd-50m) · [Model on Kaggle](https://www.kaggle.com/models/zubairhussain786/clickcrowd) · [Training notebook](https://www.kaggle.com/code/zubairhussain786/clickcrowd-title-click-model-training)
+**[Try the demo](https://zubair-hussain.github.io/clickcrowd/)** · [Case studies](https://zubair-hussain.github.io/clickcrowd/case-studies/) · [How it works](https://zubair-hussain.github.io/clickcrowd/how-it-works/) · [Hugging Face Space](https://huggingface.co/spaces/zubairH123/clickcrowd) · [Model](https://huggingface.co/zubairH123/clickcrowd) · [Dataset](https://huggingface.co/datasets/zubairH123/clickcrowd-50m) · [Dataset on Kaggle](https://www.kaggle.com/datasets/zubairhussain786/clickcrowd-50m) · [Model on Kaggle](https://www.kaggle.com/models/zubairhussain786/clickcrowd) · [Training notebook](https://www.kaggle.com/code/zubairhussain786/clickcrowd-title-click-model-training)
 
 > Every number it shows is an estimate. ClickCrowd isn't connected to Google or Search Console, has no Google data in it, and sends no traffic to any website.
 
@@ -44,6 +44,10 @@ Those are news headlines from 2013 to 2015. Nobody has measured it on Google res
 Each score can be off by 4 to 5 points, so the top two are level. ClickCrowd learned from other tests on the same website, and the language models had no training for this, just one plain question at their default settings. [Run it on another model](https://www.kaggle.com/benchmarks/tasks/zubairhussain786/clickcrowd-pick-the-winning-headline).
 
 ## What the real tests show
+
+[![Which headline won? Two real headlines for the same story, and one got 2.3 times the clicks](public/case-studies-share.jpg)](https://zubair-hussain.github.io/clickcrowd/case-studies/)
+
+Guess, then see the answer in [six headline A/B test case studies](https://zubair-hussain.github.io/clickcrowd/case-studies/).
 
 - Headlines with a question mark got about 10% fewer clicks than other headlines for the same story.
 - Headlines with a number got about 6% more.
