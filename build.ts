@@ -27,8 +27,22 @@ const verify = token ? `<meta name="google-site-verification" content="${escape(
 const links = { 'how-it-works': 'How it works', video: 'Video', dataset: 'Dataset', model: 'Model', faq: 'FAQ' };
 const nav = `<nav aria-label="Main">${Object.entries(links).map(([slug, name]) => `<a href="${SITE}${slug}/">${name}</a>`).join('')}<a href="${REPO}">Code</a></nav>`;
 const footer = `<footer><p><a href="https://huggingface.co/zubairH123/clickcrowd" target="_blank" rel="noopener">Model</a> · <a href="https://huggingface.co/datasets/zubairH123/clickcrowd-50m" target="_blank" rel="noopener">Dataset</a><span class="site"> · Made by <a href="https://zubairhussain.xyz" target="_blank" rel="noopener">Zubair Hussain</a> for <a href="https://sightaud.com" target="_blank" rel="noopener">Sightline website audits</a></span></p></footer>`;
+/** The picture shown when a page is shared. Sizes are stated so it appears on the first share. */
+const SHARE = {
+  model: ['clickcrowd-share.jpg', 'ClickCrowd: which title gets the click? White mouse cursors growing like flowers on a violet hill'],
+  dataset: ['clickcrowd-50m-share.jpg', 'ClickCrowd-50M: real headline tests and 50 million simulated searches. White mouse cursors growing like flowers on a red hill'],
+};
+const shareImage = (k: keyof typeof SHARE) => `<meta property="og:image" content="${SITE}${SHARE[k][0]}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${escape(SHARE[k][1])}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}${SHARE[k][0]}">
+<meta name="twitter:image:alt" content="${escape(SHARE[k][1])}">`;
 const fill = (html: string) => html.replace('__STYLE__', () => style).replaceAll('__SITE__', SITE).replace('__NAV__', nav).replace('__FOOTER__', footer)
-  .replace('__VERIFY__', () => verify).replace('__TESTS__', facts.tests).replace('__ACCURACY__', facts.accuracy);
+  .replace('__VERIFY__', () => verify).replace('__SHARE__', () => shareImage('model')).replace('__TESTS__', facts.tests).replace('__ACCURACY__', facts.accuracy);
 writeFileSync(`${out}/index.html`, fill(readFileSync('src/index.html', 'utf8')));
 
 if (target === 'space') {
@@ -54,7 +68,7 @@ if (target === 'space') {
     slug: 'dataset', source: 'cards/dataset.md', title: 'ClickCrowd-50M: Title A/B Test and Search Click Dataset',
     description: '59,778 real headlines from 14,127 A/B tests with 220 million impressions, plus 50 million simulated searches. Free under CC BY 4.0, in Parquet files.',
     data: {
-      '@context': 'https://schema.org', '@type': 'Dataset', name: 'ClickCrowd-50M', url: `${SITE}dataset/`, version: '1.0.0', isAccessibleForFree: true, creator: person,
+      '@context': 'https://schema.org', '@type': 'Dataset', name: 'ClickCrowd-50M', url: `${SITE}dataset/`, image: `${SITE}${SHARE.dataset[0]}`, version: '1.0.0', isAccessibleForFree: true, creator: person,
       description: '59,778 real headlines from 14,127 randomised A/B tests (220 million impressions, 2.95 million clicks), plus 50 million simulated searches by 10,000 simulated people of five types.',
       license: 'https://creativecommons.org/licenses/by/4.0/', isBasedOn: 'https://upworthy.natematias.com/',
       keywords: ['click-through rate', 'CTR prediction', 'SEO', 'page titles', 'headline A/B tests', 'click model'],
@@ -90,7 +104,7 @@ if (target === 'space') {
 <meta property="og:title" content="${escape(p.title)}">
 <meta property="og:description" content="${escape(p.description)}">
 <meta property="og:url" content="${url}">
-<meta name="twitter:card" content="summary">
+${shareImage(p.slug === 'dataset' ? 'dataset' : 'model')}
 ${[crumbs, p.data].filter(Boolean).map((d) => `<script type="application/ld+json">${JSON.stringify(d)}</script>`).join('\n')}
 <style>${style}</style>
 </head>
