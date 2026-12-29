@@ -203,3 +203,6 @@ export const COVERS: Record<string, Cover> = {
   dataset: { name: 'ClickCrowd-50M', size: 49, kind: 'Click dataset', text: '50 million simulated searches<br>59,778 real tested headlines', boat: '50M SEARCHES' },
 };
 export const words = (logo: string, c: Cover) => `<div class="logo">${logo}</div><h1 style="font-size:${c.size}px">${c.name}</h1><h2>${c.kind}</h2><p>${c.text}</p>`;
+
+/** One searcher on its own, for the video. */
+export const bot = (i: number, t: number, cheer = 0) => `<g transform="translate(${-BOT[i].x} 70)">${robot(BOT[i], i, t, { x: 760 + BOT[i].x, y: 300 }, cheer)}</g>`;
