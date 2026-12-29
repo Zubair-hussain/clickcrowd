@@ -3,6 +3,7 @@ import { rng } from '../src/crowd.ts';
 
 export interface Look { grass: [string, string, string, string]; sky: [string, string, string]; shade: string; sun: string }
 export const LOOKS: Record<string, Look> = {
+  cases: { grass: ['#0f2b26', '#1f5a48', '#4f9a68', '#cfe39a'], sky: ['#9fbcc9', '#c9dcdd', '#f6ecd9'], shade: '#adc2cb', sun: '#fffbf0' },
   dataset: { grass: ['#3d1218', '#7d2429', '#c4513f', '#f2a071'], sky: ['#a9b8bd', '#c9d3d4', '#f1e4df'], shade: '#b3bfcb', sun: '#fff8f2' },
   model: { grass: ['#1b1c42', '#373a80', '#6f6fc4', '#c4b3ee'], sky: ['#a7b3cb', '#cdd2e2', '#f6e3dc'], shade: '#b1b7d2', sun: '#fffaf5' },
 };
