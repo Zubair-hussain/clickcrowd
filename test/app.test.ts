@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Window } from 'happy-dom';
 
-const window = new Window({ url: 'http://localhost/', width: 1200, height: 900 });
+const window = new Window({ url: 'http://localhost/?title=Old+%3Cb%3Etitle%3C%2Fb%3E&compare=New+title&position=2', width: 1200, height: 900 });
 const document = window.document;
 let scores = [0, 0.3];
 let fail = false;
@@ -37,6 +37,16 @@ before(async () => {
   // happy-dom picks the wrong option for a `selected` attribute, so set it as a browser would.
   input('position').value = '3';
   await import('../src/app.ts');
+});
+
+test('a link can fill in the titles and position, as plain text', () => {
+  assert.equal(input('current').value, 'Old <b>title</b>');
+  assert.equal(document.querySelector<never>('.try')!['value'], 'New title');
+  assert.equal(input('position').value, '2');
+  assert.equal(document.querySelector('main b')?.textContent === 'title', false);
+  input('current').value = 'Best Running Shoes for Flat Feet | ShoeShop';
+  (document.querySelector('.try') as unknown as HTMLInputElement).value = 'The Running Shoes That Finally Stopped My Flat Feet Hurting';
+  input('position').value = '3';
 });
 
 test('shows five bot types that add up to 10,000 people', () => {
