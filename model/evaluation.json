@@ -1,0 +1,144 @@
+{
+ "parameters": 52778497,
+ "test_tests": 2674,
+ "test_titles": 11404,
+ "clickcrowd": {
+  "pair_accuracy": 0.7651,
+  "pair_accuracy_ci95": [
+   0.7506,
+   0.779
+  ],
+  "pairs": 6193,
+  "click_lift_of_pick": 0.144,
+  "click_lift_ci95": [
+   0.133,
+   0.1556
+  ],
+  "best_possible_lift": 0.3517,
+  "picked_true_top": 0.4232,
+  "picked_top_by_chance": 0.2618
+ },
+ "clickcrowd_browser_int8": {
+  "pair_accuracy": 0.7646,
+  "pair_accuracy_ci95": [
+   0.7504,
+   0.7782
+  ],
+  "pairs": 6193,
+  "click_lift_of_pick": 0.1442,
+  "click_lift_ci95": [
+   0.1332,
+   0.1552
+  ],
+  "best_possible_lift": 0.3517,
+  "picked_true_top": 0.4236,
+  "picked_top_by_chance": 0.2618
+ },
+ "tfidf_ridge": {
+  "pair_accuracy": 0.6586,
+  "pair_accuracy_ci95": [
+   0.6419,
+   0.6736
+  ],
+  "pairs": 6193,
+  "click_lift_of_pick": 0.0869,
+  "click_lift_ci95": [
+   0.0753,
+   0.0983
+  ],
+  "best_possible_lift": 0.3517,
+  "picked_true_top": 0.3546,
+  "picked_top_by_chance": 0.2618
+ },
+ "longer_title_wins": {
+  "pair_accuracy": 0.5509,
+  "pair_accuracy_ci95": [
+   0.5344,
+   0.5672
+  ],
+  "pairs": 6193,
+  "click_lift_of_pick": 0.0212,
+  "click_lift_ci95": [
+   0.0108,
+   0.0318
+  ],
+  "best_possible_lift": 0.3517,
+  "picked_true_top": 0.2911,
+  "picked_top_by_chance": 0.2618
+ },
+ "shorter_title_wins": {
+  "pair_accuracy": 0.4491,
+  "pair_accuracy_ci95": [
+   0.4328,
+   0.4656
+  ],
+  "pairs": 6193,
+  "click_lift_of_pick": -0.0325,
+  "click_lift_ci95": [
+   -0.0428,
+   -0.0225
+  ],
+  "best_possible_lift": 0.3517,
+  "picked_true_top": 0.2259,
+  "picked_top_by_chance": 0.2618
+ },
+ "calibration_slope": 0.85,
+ "validation_right_by_gap": [
+  {
+   "gap_from": 0,
+   "gap_to": 0.02,
+   "pairs": 400,
+   "right": 0.48
+  },
+  {
+   "gap_from": 0.02,
+   "gap_to": 0.05,
+   "pairs": 587,
+   "right": 0.5145
+  },
+  {
+   "gap_from": 0.05,
+   "gap_to": 0.1,
+   "pairs": 886,
+   "right": 0.5734
+  },
+  {
+   "gap_from": 0.1,
+   "gap_to": 0.15,
+   "pairs": 764,
+   "right": 0.6047
+  },
+  {
+   "gap_from": 0.15,
+   "gap_to": 0.2,
+   "pairs": 631,
+   "right": 0.6704
+  },
+  {
+   "gap_from": 0.2,
+   "gap_to": 0.3,
+   "pairs": 837,
+   "right": 0.7503
+  },
+  {
+   "gap_from": 0.3,
+   "gap_to": 1.01,
+   "pairs": 501,
+   "right": 0.8423
+  }
+ ],
+ "compression": {
+  "kept": "s8_per_channel",
+  "validation_correlation": {
+   "u8": 0.99151,
+   "u8_reduced": 0.98413,
+   "s8_per_channel": 0.99356
+  }
+ },
+ "onnx_max_difference": 8.866190910339355e-07,
+ "int8_correlation": 0.9933,
+ "size_mb": {
+  "fp32": 211.2,
+  "int8": 53.2
+ }
+}
