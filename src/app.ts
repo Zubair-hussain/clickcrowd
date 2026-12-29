@@ -1,4 +1,4 @@
-import { BOTS, CROWD, makeCrowd, simulate, type Crowd, type Page, type Result } from './crowd.ts';
+import { BOTS, CROWD, CTR, makeCrowd, simulate, type Crowd, type Page, type Result } from './crowd.ts';
 import { loadModel, scoreTitles } from './score.ts';
 import { clean, suggestTitles, TITLE_MAX } from './titles.ts';
 
@@ -123,12 +123,11 @@ function show(rows: { title: string; result: Result }[], page: Page): void {
     : best === rows[0] || gain < TIE
       ? 'No clear winner: your current title does as well as the others. Differences under 5% are too small to trust.'
       : `The model prefers "${best.title}": about ${(gain * 100).toFixed(0)}% more simulated clicks than your current title.`;
-  $('basis').textContent = `Your current title starts from the average click rate at position ${base.position}${page === 'aiOverview' ? ' when Google shows an AI answer' : ''} (${pct(simulateRate(page, base.position))}).`;
+  $('basis').textContent = `Your current title starts from the average click rate at position ${base.position}${page === 'aiOverview' ? ' when Google shows an AI answer' : ''} (${pct(CTR[page][base.position - 1])}).`;
   results.hidden = false;
   pick(rows.indexOf(best));
   results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
-const simulateRate = (page: Page, pos: number) => { const r = simulate(crowd, pos, page, 0); return r.ctr; };
 
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
