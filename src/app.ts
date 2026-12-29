@@ -120,7 +120,7 @@ function show(rows: { title: string; result: Result }[], page: Page): void {
     if (i === 0) { const tag = document.createElement('em'); tag.textContent = 'current'; name.append(' ', tag); }
     bar.style.width = `${(result.clicks / top) * 100}%`;
     const change = result.clicks / Math.max(1, base.clicks) - 1;
-    value.textContent = `${num(result.clicks)} clicks${i ? ` (${change >= 0 ? '+' : '−'}${Math.abs(change * 100).toFixed(0)}%)` : ''}`;
+    value.textContent = `${num(result.clicks)} clicks${i && Math.abs(change) >= TIE ? ` (${change >= 0 ? '+' : '−'}${Math.abs(change * 100).toFixed(0)}%)` : ''}`;
     b.append(name, value, bar);
     b.addEventListener('click', () => pick(i));
     li.append(b); list.append(li);
