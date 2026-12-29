@@ -1,1 +1,1 @@
-{ "tests": "10,846", "accuracy": "" }
+{"tests": "10,846", "accuracy": "On 2,674 tests it had never seen, it picked the better headline 76.5% of the time when there was a clear winner."}
