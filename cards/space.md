@@ -8,7 +8,7 @@ app_file: index.html
 pinned: true
 license: mit
 short_description: Test page titles on 10,000 simulated searchers
-thumbnail: https://huggingface.co/spaces/zubairH123/clickcrowd/resolve/main/og.png
+thumbnail: https://huggingface.co/spaces/zubairH123/clickcrowd/resolve/main/thumbnail.png
 models:
 - zubairH123/clickcrowd
 datasets:
