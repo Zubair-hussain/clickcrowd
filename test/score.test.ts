@@ -8,6 +8,14 @@ mock.module('onnxruntime-web/wasm', { namedExports: { env: { wasm: {} }, Tensor,
 mock.module('@huggingface/tokenizers', { namedExports: { Tokenizer: class { encode(t: string) { return { ids: [101, ...t.split(' ').map(() => 7), 102] }; } } } });
 Object.defineProperty(globalThis, 'location', { value: new URL('https://example.test/'), configurable: true });
 
+const old = 'https://huggingface.co/zubairH123/clickcrowd/resolve/v0/onnx/model_quantized.onnx';
+const store = new Map<string, Response>([[old, new Response('old')]]);
+const cache = {
+  match: async (u: string) => store.get(u)?.clone(), put: async (u: string, r: Response) => { store.set(u, r); },
+  keys: async () => [...store.keys()].map((url) => ({ url })), delete: async (r: { url: string }) => store.delete(r.url),
+};
+Object.defineProperty(globalThis, 'caches', { value: { open: async () => cache }, configurable: true });
+
 let online = false;
 const urls: string[] = [];
 mock.method(globalThis, 'fetch', async (u: string) => {
@@ -24,6 +32,11 @@ test('a failed download can be tried again', async () => {
   await loadModel((p) => progress.push(p));
   assert.equal(progress.at(-1), 1);
   assert.ok(urls.some((u) => u.startsWith('https://huggingface.co/zubairH123/clickcrowd/')));
+});
+
+test('a fixed model version is cached and old versions are removed', () => {
+  assert.deepEqual([...store.keys()].length, 1);
+  assert.match([...store.keys()][0], /resolve\/v\d+\.\d+\.\d+\/onnx\/model_quantized\.onnx$/);
 });
 
 test('the model is only downloaded once', async () => {
