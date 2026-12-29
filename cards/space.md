@@ -29,4 +29,6 @@ Type your page title and another way to write it. [ClickCrowd](https://huggingfa
 - Estimates only. It is not connected to Google or Search Console, and it sends no traffic to any website.
 - Data: [ClickCrowd-50M](https://huggingface.co/datasets/zubairH123/clickcrowd-50m)
 
-Made by [Sightline](https://sightaud.com), website audits for SEO, speed and links.
+Watch the [51-second explanation](https://zubair-hussain.github.io/clickcrowd/video/).
+
+Made by [Zubair Hussain](https://zubairhussain.xyz) for [Sightline](https://sightaud.com), website audits for SEO, speed and links.
