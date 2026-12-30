@@ -125,7 +125,7 @@ ${[crumbs, p.data].filter(Boolean).map((d) => `<script type="application/ld+json
 <style>${style}</style>
 </head>
 <body>
-<header><a href="${SITE}"><img src="favicon.svg" alt=""><span>ClickCrowd</span></a>${nav}</header>
+<header><a href="${SITE}"><img src="favicon.svg" alt="ClickCrowd logo" aria-hidden="true"><span>ClickCrowd</span></a>${nav}</header>
 <main class="prose">
 ${html}
 </main>
